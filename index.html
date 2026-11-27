@@ -746,6 +746,73 @@ body:not(.publico) #progresso{display:none}
 .medalha{display:inline-flex}
 .topbar .tp-txt{display:contents}
 .topbar .tp-txt b{display:none}
+
+/* ---------- Galeria dos ministérios ---------- */
+.lp-card.tem-fotos{cursor:pointer}
+.lp-card.tem-fotos:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.lp-card .foto.capa{background-size:cover!important;background-position:center!important}
+.lp-card .foto.capa::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.55))}
+.lp-card .foto .tag{z-index:1}
+.lp-card .foto .nfotos{position:absolute;right:10px;bottom:10px;z-index:1;display:inline-flex;align-items:center;gap:6px;font-size:.72rem;color:#fff;background:rgba(0,0,0,.5);padding:4px 10px;border-radius:99px}
+.lp-card .foto .nfotos svg{width:14px;height:14px}
+.mg{position:relative;overflow:hidden;margin:12px -18px 0;padding:2px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.mg-trilho{display:flex;gap:8px;width:max-content;animation:mg-rola var(--dur,30s) linear infinite}
+.mg:hover .mg-trilho,.mg:focus-within .mg-trilho{animation-play-state:paused}
+.mg-trilho.parado{animation:none;padding:0 18px}
+.mg img{width:84px;height:62px;object-fit:cover;border-radius:6px;flex:none;display:block;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+@keyframes mg-rola{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mg-trilho{animation:none}.mg{overflow-x:auto}}
+
+.album{position:fixed;inset:0;z-index:60;background:rgba(8,12,10,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;flex-direction:column;color:#f4efe6}
+.album-top{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe-area-inset-top,0px)) 16px 10px}
+.album-top b{font-family:var(--f-display);font-weight:500;font-size:1.35rem;flex:1;min-width:0}
+.album-top small{color:#bfb6a6;font-size:.8rem}
+.album-x{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-size:1.3rem;line-height:1}
+.album-palco{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;padding:0 56px}
+.album-palco img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.album-nav{position:absolute;top:50%;translate:0 -50%;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.4);color:#fff;display:grid;place-items:center}
+.album-nav svg{width:20px;height:20px}
+.album-nav.esq{left:8px}.album-nav.dir{right:8px}
+.album-leg{text-align:center;padding:10px 16px 0;color:#d8d0c2;font-size:.9rem;min-height:1.6em}
+.album-tira{display:flex;gap:8px;overflow-x:auto;padding:12px 16px calc(14px + env(safe-area-inset-bottom,0px));scrollbar-width:thin}
+.album-tira button{flex:none;border:2px solid transparent;border-radius:6px;padding:0;background:none;opacity:.55}
+.album-tira button[aria-current="true"]{border-color:var(--gold);opacity:1}
+.album-tira img{width:72px;height:54px;object-fit:cover;border-radius:4px;display:block}
+@media (max-width:600px){.album-palco{padding:0 8px}.album-nav{background:rgba(0,0,0,.55)}}
+
+.fotos-adm{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.fotos-adm figure{margin:0;position:relative}
+.fotos-adm img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block}
+.fotos-adm figcaption{font-size:.7rem;color:var(--muted);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fotos-adm .rm{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:.9rem;line-height:1}
+.gal-lista{display:flex;flex-direction:column;gap:12px}
+.gal-it{background:var(--paper);box-shadow:var(--shadow);padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.gal-it header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.gal-it h3{margin:0;font-family:var(--f-display);font-weight:500;font-size:1.25rem}
+.gal-tira{display:flex;gap:6px;overflow-x:auto}
+.gal-tira img{width:76px;height:57px;object-fit:cover;border-radius:5px;flex:none}
+
+/* ---------- História e transparência ---------- */
+.hist-texto p{font-size:1.02rem;line-height:1.85;margin:0 0 16px}
+.hist-fund{display:inline-flex;align-items:baseline;gap:10px;margin:0 0 22px;padding:12px 18px;border-left:3px solid var(--gold);background:var(--paper);box-shadow:var(--shadow)}
+.hist-fund b{font-family:var(--f-display);font-size:2rem;font-weight:500;line-height:1}
+.linha{list-style:none;margin:28px 0 0;padding:0 0 0 26px;position:relative}
+.linha::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--gold),rgba(184,149,90,.15))}
+.linha li{position:relative;padding:0 0 22px}
+.linha li::before{content:"";position:absolute;left:-25px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:3px solid var(--gold)}
+.linha .ano{font-family:var(--f-display);font-size:1.5rem;font-weight:500;color:var(--gold-d,#8a6a33);line-height:1}
+.linha b{display:block;margin:4px 0 2px;font-size:1rem}
+.linha p{margin:0;color:var(--muted);line-height:1.65}
+.transp-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.transp-cats{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:14px}
+.tc{background:var(--paper);box-shadow:var(--shadow);padding:16px 18px}
+.tc h3{margin:0 0 10px;font-family:var(--f-display);font-weight:500;font-size:1.2rem}
+.tc-l{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;margin:0 0 10px;font-size:.88rem}
+.tc-b{grid-column:1/-1;height:6px;border-radius:6px;background:rgba(0,0,0,.07);overflow:hidden}
+.tc-b i{display:block;height:100%;border-radius:6px}
+.tc.ent .tc-b i{background:#2f7d55}.tc.sai .tc-b i{background:#b0752a}
+.marcos-adm{display:flex;flex-direction:column;gap:8px}
+.lp-links button{white-space:nowrap}
 </style></head><body>
 
 <div class="shell" id="shell">
@@ -811,7 +878,8 @@ const SITES = {
     { k:'dre', n:'DRE', d:'Demonstração do resultado: receitas, despesas e superávit' },
     { k:'drf', n:'DRF', d:'Demonstrativo do resultado financeiro: o caixa mês a mês' },
     { k:'balanco', n:'Balanço patrimonial', d:'Bens, dívidas e patrimônio social da igreja' },
-    { k:'centros', n:'Centros de custo', d:'Orçamento e gastos por ministério e setor' } ] },
+    { k:'centros', n:'Centros de custo', d:'Orçamento e gastos por ministério e setor' },
+    { k:'transparencia', n:'Transparência pública', d:'Arrecadação e gastos mostrados no site' } ] },
   membros: { nome:'Membros', desc:'Cadastro e acompanhamento da igreja', ic:'membros', subs:[
     { k:'cadastro', n:'Cadastro de membros', d:'Dados, contato e ministério' },
     { k:'nucleos', n:'Famílias da igreja', d:'Pais, filhos e o parentesco de cada um' },
@@ -839,7 +907,8 @@ const SITES = {
     { k:'familias', n:'Famílias assistidas', d:'Quem recebe cestas e quando' } ] },
   secretaria: { nome:'Secretaria', desc:'Agenda, documentos e laudos', ic:'secretaria', subs:[
     { k:'agenda', n:'Agenda e eventos', d:'Eventos da página inicial' },
-    { k:'documentos', n:'Documentos e laudos', d:'AVCB, alvarás, estatuto e validades' } ] }
+    { k:'documentos', n:'Documentos e laudos', d:'AVCB, alvarás, estatuto e validades' },
+    { k:'historia', n:'História da igreja', d:'Texto e linha do tempo da página pública' } ] }
 };
 const SETORES = Object.fromEntries(Object.entries(SITES).map(([k,s]) => [k, s.nome]));
 const SETORES_CC = () => Object.values(SETORES).filter(n => n !== SITES.setores.nome);
@@ -902,12 +971,14 @@ const IC = {
   ministerios:'<circle cx="12" cy="7" r="3"/><circle cx="4.8" cy="10" r="2.2"/><circle cx="19.2" cy="10" r="2.2"/><path d="M6.5 20c.5-3.3 2.8-5 5.5-5s5 1.7 5.5 5M1.5 19c.3-2.2 1.5-3.6 3.3-3.9M22.5 19c-.3-2.2-1.5-3.6-3.3-3.9"/>',
   acessos:'<circle cx="8" cy="14" r="4.5"/><path d="M11.3 10.8L20 2M17 5l3 3M14.5 7.5l2.5 2.5"/>',
   setores:'<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="2.5" y="16" width="6" height="5" rx="1"/><rect x="15.5" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M5.5 16v-4h13v4"/>',
+  livro:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>',
+  foto:'<rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5-5-9 8"/>',
   cadeado:'<rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
   relogio:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   local:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
   clipe:'<path d="M20 11.5l-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.6 17.3a1.7 1.7 0 0 1-2.4-2.4L15 7"/>'
 };
-const NOMES = { inicio:'Início', contribuir:'Contribuir', privacidade:'Política de Privacidade', termos:'Termos de Uso', 'meus-dados':'Seus direitos', painel:'Painel', ministerios:'Ministérios', acessos:'Acessos' };
+const NOMES = { inicio:'Início', contribuir:'Contribuir', historia:'Nossa história', transparencia:'Arrecadação e gastos', galeria:'Fotos dos ministérios', privacidade:'Política de Privacidade', termos:'Termos de Uso', 'meus-dados':'Seus direitos', painel:'Painel', ministerios:'Ministérios', acessos:'Acessos' };
 
 function traduz(m){
   m = String(m||'');
@@ -961,7 +1032,15 @@ function bancoSupabase(){
       return path;
     },
     async linkArquivo(p, pasta='documentos'){ return ok(await sb.storage.from(pasta).createSignedUrl(p, 600)).signedUrl; },
-    async excluirArquivo(p, pasta='documentos'){ try { await sb.storage.from(pasta).remove([p]); } catch(e){} }
+    async excluirArquivo(p, pasta='documentos'){ try { await sb.storage.from(pasta).remove([p]); } catch(e){} },
+    async enviarFoto(blob){
+      const path = 'ministerios/' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.jpg';
+      ok(await sb.storage.from('fotos').upload(path, blob, { contentType:'image/jpeg', cacheControl:'31536000' }));
+      return path;
+    },
+    urlFoto(p){ return /^data:/.test(p) ? p : sb.storage.from('fotos').getPublicUrl(p).data.publicUrl; },
+    async excluirFoto(p){ try { await sb.storage.from('fotos').remove([p]); } catch(e){} },
+    async transparencia(ano){ return ok(await sb.rpc('transparencia', { p_ano: ano })) || { mostrar:false }; }
   };
 }
 
@@ -1019,6 +1098,8 @@ function bancoDemo(){
     solicitacoes: [],
     auditoria: [],
     nucleos: [],
+    fotos: [],
+    conteudo: [{ id:4900, chave:'transparencia', valor:'{"mostrar":true,"nota":""}' }],
     seq: 5000
   });
   let S; try { S = JSON.parse(localStorage.getItem(KEY)); } catch(e){}
@@ -1026,6 +1107,8 @@ function bancoDemo(){
   if (!S.cargos) S.cargos = seed().cargos;
   if (!S.solicitacoes) S.solicitacoes = [];
   if (!S.nucleos) S.nucleos = [];
+  if (!S.fotos) S.fotos = [];
+  if (!S.conteudo) S.conteudo = [{ id:4900, chave:'transparencia', valor:'{"mostrar":true,"nota":""}' }];
   if (!S.auditoria) S.auditoria = [];
   { const velhos = ['Pastor','Pastora','Presbítero','Evangelista','Missionário','Missionária','Diácono','Diaconisa','Obreiro','Obreira','Cooperador','Cooperadora','Membro'];
     if (S.cargos.length === 13 && velhos.every(n => S.cargos.some(c => c.nome === n))) S.cargos = seed().cargos; }
@@ -1041,6 +1124,8 @@ function bancoDemo(){
       case 'lancamentos': return tem('tesouraria') || (acao==='insert' && row.status==='pendente' && row.tipo==='entrada');
       case 'membros': return acao==='select' ? (tem('membros') || tem('setores') || tem('lgpd')) : (tem('membros') || tem('lgpd'));
       case 'nucleos': return acao==='select' ? (tem('membros') || tem('setores') || tem('lgpd')) : tem('membros');
+      case 'fotos': return acao==='select' || tem('membros');
+      case 'conteudo': if (acao==='select') return true; return row && row.chave === 'historia' ? tem('secretaria') : (row && row.chave === 'transparencia' ? tem('tesouraria') : !!(u && u.geral));
       case 'solicitacoes': return acao==='insert' ? true : tem('lgpd');
       case 'auditoria': return acao==='select' && tem('lgpd');
       case 'cargos': return acao==='select' ? equipe() : tem('setores');
@@ -1098,6 +1183,18 @@ function bancoDemo(){
       S[t] = S[t].filter(x => x.id !== id); aud('excluiu', t, id); salvar(); return espera();
     },
     async enviarArquivo(f){ return espera('demo:' + f.name); },
+    async enviarFoto(blob){ if (!tem('membros')) negar(); return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => rej(new Error('Não consegui ler a foto.')); r.readAsDataURL(blob); }); },
+    urlFoto(p){ return p; },
+    async excluirFoto(){ },
+    async transparencia(ano){
+      const cfg = (() => { try { return JSON.parse((S.conteudo.find(c => c.chave === 'transparencia') || {}).valor || '{}'); } catch(e){ return {}; } })();
+      if (cfg.mostrar === false) return espera({ mostrar:false });
+      const l = S.lancamentos.filter(e => e.status === 'ok' && e.categoria !== 'Saldo inicial' && String(e.data).startsWith(String(ano)));
+      const meses = {}, cats = {};
+      l.forEach(e => { const m = e.data.slice(0, 7); meses[m] = meses[m] || { m, ent:0, sai:0 }; meses[m][e.tipo === 'entrada' ? 'ent' : 'sai'] += +e.valor;
+        const k = e.tipo + '|' + e.categoria; cats[k] = cats[k] || { tipo:e.tipo, categoria:e.categoria, total:0 }; cats[k].total += +e.valor; });
+      return espera({ mostrar:true, nota: cfg.nota || '', meses: Object.values(meses), categorias: Object.values(cats) });
+    },
     async linkArquivo(){ return null; },
     async excluirArquivo(){}
   };
@@ -1116,23 +1213,23 @@ let catFiltro = '', minBusca = '';
 function buscarMin(v){ minBusca = v; const y = $('#main').scrollTop; render(); $('#main').scrollTop = y; const el = $('#minBusca'); if (el){ el.focus(); el.setSelectionRange(v.length, v.length); } }
 function toggleMin(k){ minAberto.has(k) ? minAberto.delete(k) : minAberto.add(k); const y = $('#main').scrollTop; render(); $('#main').scrollTop = y; }
 let orgFotos = false, orgNivel = 0, mesAniv = new Date().getMonth(), mesRel = mesAtual(), perDRE = 'm:' + mesAtual(), perCC = 'm:' + mesAtual(), ccDRE = '', anoDRF = new Date().getFullYear();
-const D = { categorias:[], centros:[], bens:[], obrigacoes:[], ministerios:[], avisos:[], campanha:[], lancamentos:[], membros:[], nucleos:[], cargos:[], solicitacoes:[], auditoria:[], compras:[], fornecedores:[], alimentos:[], familias:[], documentos:[], perfis:[] };
+const D = { categorias:[], centros:[], bens:[], obrigacoes:[], ministerios:[], avisos:[], campanha:[], lancamentos:[], membros:[], nucleos:[], fotos:[], conteudo:[], cargos:[], solicitacoes:[], auditoria:[], compras:[], fornecedores:[], alimentos:[], familias:[], documentos:[], perfis:[] };
 
 const tem = s => !!EU && (EU.geral || (EU.setores||[]).includes(s));
 const equipe = () => !!EU && (EU.geral || (EU.setores||[]).length > 0);
 const setoresVisiveis = () => Object.keys(SITES).filter(tem);
 function rotasPermitidas(){
-  const r = ['inicio','contribuir','privacidade','termos','meus-dados'];
+  const r = ['inicio','contribuir','historia','transparencia','privacidade','termos','meus-dados'];
   if (!EU) return r;
   r.push('painel');
   setoresVisiveis().forEach(s => { r.push(s); SITES[s].subs.forEach(x => r.push(s + '-' + x.k)); });
-  if (tem('membros')) r.push('ministerios');
+  if (tem('membros')) r.push('ministerios', 'galeria');
   if (EU.geral) r.push('acessos');
   return r;
 }
 
 async function carregar(){
-  const ts = ['avisos','campanha','ministerios','categorias'];
+  const ts = ['avisos','campanha','ministerios','categorias','fotos','conteudo'];
   if (tem('tesouraria')) ts.push('lancamentos','bens','obrigacoes');
   if (tem('membros') || tem('setores')) ts.push('membros','nucleos');
   if (equipe()) ts.push('compras','centros','cargos');
@@ -1384,8 +1481,9 @@ function navPublica(){
     <nav class="lp-links" aria-label="Seções do site">
       <button onclick="irSecao('lp-ministerios')">Ministérios</button>
       <button onclick="irSecao('lp-missao')">Sobre nós</button>
+      <button onclick="go('historia')">História</button>
+      <button onclick="go('transparencia')">Transparência</button>
       <button onclick="irSecao('lp-agenda')">Agenda</button>
-      <button onclick="irSecao('lp-campanha')">Campanha</button>
       <button onclick="go('contribuir')">Contribuir</button>
     </nav>
     <div class="lp-cta">${EU ? `<button class="btn" onclick="go('painel')">Painel</button>` : `<button class="btn" onclick="entrar()">Área restrita</button>`}
@@ -1401,7 +1499,7 @@ function rodapePublico(){
       <button class="btn" onclick="go('contribuir')">Contribuir<svg class="lp-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">${ICL.seta}</svg></button>
     </div></section>
     <footer class="lp-rodape"><div class="lp-in"><span>© ${new Date().getFullYear()} ${esc(CFG.nomeIgreja || 'Igreja')}</span>
-      <nav class="lp-legal" aria-label="Informações legais"><button onclick="go('privacidade')">Política de Privacidade</button><button onclick="go('termos')">Termos de Uso</button><button onclick="go('meus-dados')">Seus direitos (LGPD)</button><button onclick="prefCookies()">Preferências de cookies</button></nav></div></footer>`;
+      <nav class="lp-legal" aria-label="Informações legais"><button onclick="go('historia')">Nossa história</button><button onclick="go('transparencia')">Arrecadação e gastos</button><button onclick="go('privacidade')">Política de Privacidade</button><button onclick="go('termos')">Termos de Uso</button><button onclick="go('meus-dados')">Seus direitos (LGPD)</button><button onclick="prefCookies()">Preferências de cookies</button></nav></div></footer>`;
 }
 
 V.inicio = () => {
@@ -1438,9 +1536,12 @@ V.inicio = () => {
         <button class="btn claro" onclick="irSecao('lp-agenda')">Ver a agenda<svg class="lp-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">${ICL.seta}</svg></button></div>
       <div class="lp-cards">
         ${pags > 1 ? `<button class="lp-seta esq" onclick="lpPag--;render();irSecao('lp-ministerios')" aria-label="Ministérios anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">${ICL.setaE}</svg></button>` : ''}
-        ${visiveis.map((m, i) => `<article class="lp-card"><div class="foto" style="${arteFoto(i + lpPag)}">${ICO(iconeMin(m.nome))}${m.categoria ? `<span class="tag">${esc(m.categoria)}</span>` : ''}</div>
+        ${visiveis.map((m, i) => { const fs = fotosDe(m.id), capa = fs[0];
+          return `<article class="lp-card ${fs.length ? 'tem-fotos' : ''}" ${fs.length ? `role="button" tabindex="0" aria-label="Ver as fotos de ${esc(m.nome)}" onclick="abrirAlbum(${m.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirAlbum(${m.id})}"` : ''}>
+          <div class="foto ${capa ? 'capa' : ''}" style="${capa ? `background:#000 url('${esc(db.urlFoto(capa.caminho))}')` : arteFoto(i + lpPag)}">${capa ? '' : ICO(iconeMin(m.nome))}${m.categoria ? `<span class="tag">${esc(m.categoria)}</span>` : ''}${fs.length ? `<span class="nfotos">${SVG(IC.foto)}${fs.length} foto${fs.length === 1 ? '' : 's'}</span>` : ''}</div>
           <div class="corpo"><h3>${esc(m.nome)}</h3><p>${esc(m.descricao || 'Fale com a secretaria para participar.')}</p>
-          <div class="mais"><span>${m.lider ? 'Líder: ' + esc(m.lider) : 'Venha participar'}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">${ICL.seta}</svg></div></div></article>`).join('') || '<p>Em breve.</p>'}
+          ${miniGaleria(fs)}
+          <div class="mais"><span>${fs.length ? 'Ver as fotos' : (m.lider ? 'Líder: ' + esc(m.lider) : 'Venha participar')}</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">${ICL.seta}</svg></div></div></article>`; }).join('') || '<p>Em breve.</p>'}
         ${pags > 1 ? `<button class="lp-seta dir" onclick="lpPag++;render();irSecao('lp-ministerios')" aria-label="Próximos ministérios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">${ICL.seta}</svg></button>` : ''}
       </div>
     </div></section>
@@ -1448,6 +1549,7 @@ V.inicio = () => {
     <section class="lp-missao" id="lp-missao"><div class="lp-in">
       <div><div class="lp-rot">Sobre nós</div><h2>Nossa missão</h2>
         <p>Queremos ajudar cada pessoa a encontrar Jesus, crescer na fé e viver o Evangelho no dia a dia, servindo a família, o bairro e a cidade.</p>
+        <div class="lp-acoes" style="margin:4px 0 18px"><button class="btn" onclick="go('historia')">Conheça nossa história<svg class="lp-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">${ICL.seta}</svg></button><button class="lnk" onclick="go('transparencia')">Arrecadação e gastos →</button></div>
         <div class="lp-num">
           <div><i>${ICO('pessoas')}</i><b>${mins.length}</b><span>ministérios em atividade</span></div>
           <div><i>${ICO('calendario')}</i><b>${evMes}</b><span>eventos em ${MESES[new Date().getMonth()]}</span></div>
@@ -2266,7 +2368,7 @@ V.ministerios = () => {
     return `<article class="site min ${aberto ? 'aberto' : ''}"><button class="min-h" data-k="${esc(chave)}" onclick="toggleMin(this.dataset.k)" aria-expanded="${aberto}"><span class="ico">${SVG(IC.ministerios)}</span><div><h3>${sem ? 'Sem ministério' : esc(c.nome)}</h3><em>${n} pessoa${n===1?'':'s'}${c.lider ? ' · líder: ' + esc(c.lider) : ''}</em></div><i class="chev" aria-hidden="true">›</i></button>
       ${c.descricao ? `<p class="note" style="padding:12px 20px 0">${esc(c.descricao)}</p>` : ''}
       ${aberto ? `<ul>${n ? l.map(m => `<li><button onclick="formMembro(${m.id})"><span>${esc(m.nome)}</span><span class="note">${temCargo(m) ? esc(cargoTxt(m)) : ''}</span><i>›</i></button></li>`).join('') : '<li class="note" style="padding:9px 20px">Ninguém ainda. Defina o ministério no cadastro do membro.</li>'}</ul>` : ''}
-      ${sem ? '' : `<footer><span>${aberto ? 'Toque no nome para fechar' : 'Toque para ver os membros'}</span>${c.id ? `<button class="lnk" onclick="formMinisterio(${c.id})">Editar</button>` : `<button class="lnk" data-n="${esc(c.nome)}" onclick="formMinisterio(null,this.dataset.n)">Cadastrar</button>`}</footer>`}</article>`; };
+      ${sem ? '' : `<footer><span>${aberto ? 'Toque no nome para fechar' : 'Toque para ver os membros'}</span>${c.id ? `<span style="display:flex;gap:14px"><button class="lnk" onclick="formFotos(${c.id})">Fotos (${fotosDe(c.id).length})</button><button class="lnk" onclick="formMinisterio(${c.id})">Editar</button></span>` : `<button class="lnk" data-n="${esc(c.nome)}" onclick="formMinisterio(null,this.dataset.n)">Cadastrar</button>`}</footer>`}</article>`; };
   return `${migalha()}${ttl('Igreja','Ministérios','<button class="btn" onclick="formMinisterio()">+ Novo ministério</button>')}
     <div class="filtrobar" role="search">
       <label for="catFiltro">Categoria<select id="catFiltro" onchange="catFiltro=this.value;render()"><option value="">Todas as categorias</option>${cats.map(x => `<option value="${esc(x.nome)}" ${catFiltro===x.nome?'selected':''}>${esc(x.nome)} (${cards.filter(c => c.categoria === x.nome).length})</option>`).join('')}${semCat.length ? `<option value="__sem" ${catFiltro==='__sem'?'selected':''}>Sem categoria (${semCat.length})</option>` : ''}</select></label>
@@ -2301,6 +2403,7 @@ function formMinisterio(id, nomeSugerido){
       await atualizar(); toast(id ? 'Ministério atualizado' : 'Ministério criado');
     },
     excluir: id ? async () => {
+      for (const f of fotosDe(id)) await db.excluirFoto(f.caminho);
       await db.excluir('ministerios', id);
       for (const m of D.membros.filter(m => m.ministerio === c.nome)) await db.alterar('membros', m.id, { ministerio: 'Nenhum' });
       await atualizar(); toast('Ministério excluído. Os membros dele ficaram sem ministério.');
@@ -2408,7 +2511,7 @@ function campo(f){
   if (f.type === 'select'){ const ops = f.value && !f.options.map(String).includes(String(f.value)) ? [...f.options, f.value] : f.options; el = `<select id="${id}">${ops.map(o => `<option ${String(o)===String(f.value)?'selected':''}>${esc(o)}</option>`).join('')}</select>`; }
   else if (f.type === 'check') return `<label class="chk" for="${id}"><input type="checkbox" id="${id}" ${f.value ? 'checked' : ''}><span>${f.label}</span></label>`;
   else if (f.type === 'textarea') el = `<textarea id="${id}" placeholder="${esc(f.ph||'')}">${esc(f.value||'')}</textarea>`;
-  else if (f.type === 'file') el = `<input id="${id}" type="file" accept="${f.accept || 'application/pdf,image/*'}" ${req}>`;
+  else if (f.type === 'file') el = `<input id="${id}" type="file" accept="${f.accept || 'application/pdf,image/*'}" ${f.multiple ? 'multiple' : ''} ${req}>`;
   else el = `<input id="${id}" type="${f.type||'text'}" ${f.step?`step="${f.step}"`:''} ${f.min!=null?`min="${f.min}"`:''} value="${esc(f.value ?? '')}" ${req} placeholder="${esc(f.ph||'')}" ${f.auto?`autocomplete="${f.auto}"`:''}>`;
   return `<label for="${id}" ${f.se ? `data-se="${esc(f.se)}"` : ''}>${f.label}${el}</label>`;
 }
@@ -2434,7 +2537,7 @@ function folha({ titulo, campos=[], ok='Salvar', salvar, excluir, topo='', rodap
   const enviar = async () => {
     err.hidden = true;
     const v = {};
-    campos.forEach(f => { const el = $('#f_'+f.id); v[f.id] = f.type==='file' ? (el.files[0] || null) : (f.type==='check' ? el.checked : el.value.trim()); });
+    campos.forEach(f => { const el = $('#f_'+f.id); v[f.id] = f.type==='file' ? (f.multiple ? Array.from(el.files) : (el.files[0] || null)) : (f.type==='check' ? el.checked : el.value.trim()); });
     const faltou = campos.find(f => f.type==='check' && f.req !== false && !v[f.id]); if (faltou){ falha(new Error(faltou.erro || 'Marque a caixa para continuar.')); return; }
     const b = frm.querySelector('[data-ok]'); if (b.disabled) return; const txt = b.textContent; b.disabled = true; b.textContent = 'Aguarde…';
     try { const r = await salvar(v); if (r !== false) fechar(); } catch(x){ falha(x); }
@@ -2721,20 +2824,20 @@ async function instalarApp(){ if (!instalar) return; instalar.prompt(); try { aw
 function render(){
   if (!rotasPermitidas().includes(tab)) tab = EU ? 'painel' : 'inicio';
   const [sec, sub] = tab.split('-');
-  const publico = ['inicio','contribuir','privacidade','termos','meus-dados'].includes(tab);
+  const publico = ['inicio','contribuir','historia','transparencia','privacidade','termos','meus-dados'].includes(tab);
   document.body.classList.toggle('publico', publico);
   document.body.classList.toggle('restrito', !!EU && !publico);
   $('#shell').classList.toggle('restrito', !!EU);
 
   const item = (rota, nome, ic, n, cls='') => `<button class="${cls}" ${rota===tab ? 'aria-current="page"' : ''} onclick="go('${rota}')">${ic ? SVG(IC[ic]) : ''}<span>${nome}</span>${n ? `<span class="count">${n}</span>` : ''}</button>`;
-  let menu = `<div class="grp-t">Igreja</div>${item('inicio','Início','inicio')}${item('contribuir','Contribuir','contribuir')}`;
+  let menu = `<div class="grp-t">Igreja</div>${item('inicio','Início','inicio')}${item('historia','Nossa história','livro')}${item('transparencia','Arrecadação e gastos','tesouraria')}${item('contribuir','Contribuir','contribuir')}`;
   if (EU){
     menu += `<div class="grp-t">${SVG(IC.cadeado).replace('<svg','<svg width="12" height="12"')} Área restrita</div>${item('painel','Painel','painel')}`;
     setoresVisiveis().forEach(s => {
       const aberto = sec === s;
       menu += item(s, SITES[s].nome, SITES[s].ic, aberto ? 0 : pendSetor(s), aberto && !sub ? '' : (aberto ? 'open' : ''));
       if (aberto) menu += `<div class="subm">${SITES[s].subs.map(x => item(s+'-'+x.k, x.n, '', pend(s, x.k))).join('')}</div>`;
-      if (s === 'membros') menu += item('ministerios','Ministérios','ministerios');
+      if (s === 'membros') menu += item('ministerios','Ministérios','ministerios') + item('galeria','Fotos dos ministérios','foto');
     });
     if (EU.geral) menu += item('acessos','Acessos','acessos');
   }
@@ -2756,7 +2859,8 @@ function render(){
   $('#main').innerHTML = publico ? html : `<div class="wrap">${html}</div>`;
   if (tab === 'membros-cadastro') listaMembros();
   if (tab === 'setores-hierarquia') centralizarOrg();
-  if (tab === 'tesouraria-fluxo' || tab === 'painel') ligarTooltip();
+  if (tab === 'tesouraria-fluxo' || tab === 'painel' || tab === 'transparencia' || tab === 'tesouraria-transparencia') ligarTooltip();
+  if (tab === 'transparencia' || tab === 'tesouraria-transparencia') carregarTransp();
   zerarInatividade();
   montarTabBar();
   animarTela(false);
@@ -2828,6 +2932,7 @@ V.privacidade = () => { const ig = cfgv('nomeIgreja', 'nome da igreja'); return 
 <ul>
 <li><b>Quem só visita o site:</b> não pedimos nenhum dado. Guardamos no seu aparelho apenas as informações técnicas descritas na seção 9.</li>
 <li><b>Membros e visitantes da igreja:</b> nome, telefone, data de nascimento, foto, cargos, ministério, situação, data de entrada e a ligação com a família (se é criança, quem são os pais ou responsáveis, e o parentesco). Saber que alguém é membro de uma igreja revela convicção religiosa, que a LGPD trata como dado sensível.</li>
+<li><b>Fotos dos ministérios:</b> imagens de atividades da igreja publicadas no site, que podem mostrar pessoas. Só são publicadas com a autorização de quem aparece (ou do responsável, no caso de crianças), e qualquer pessoa pode pedir a retirada de uma foto em que apareça.</li>
 <li><b>Quem avisa uma doação de alimentos:</b> nome e o que será doado.</li>
 <li><b>Famílias atendidas pela ajuda social:</b> responsável, telefone, bairro, número de pessoas na casa e observações do atendimento.</li>
 <li><b>Contribuições:</b> valor, data e categoria do lançamento.</li>
@@ -2836,6 +2941,7 @@ V.privacidade = () => { const ig = cfgv('nomeIgreja', 'nome da igreja'); return 
 <h2>3. Para que usamos e em que base legal</h2>
 <div class="tab-scroll"><table class="tabela"><thead><tr><th>Finalidade</th><th>Base legal</th></tr></thead><tbody>
 <tr><td>Cadastro e acompanhamento de membros e visitantes, comunicação, ministérios e carteirinha</td><td>Consentimento (LGPD, arts. 7º, I, e 11, I)</td></tr>
+<tr><td>Publicar fotos das atividades dos ministérios no site</td><td>Consentimento de quem aparece (LGPD, art. 7º, I, e art. 14 para crianças)</td></tr>
 <tr><td>Atendimento das famílias e entrega de cestas</td><td>Consentimento (arts. 7º, I, e 11, I)</td></tr>
 <tr><td>Organizar o recebimento de doações de alimentos</td><td>Consentimento (art. 7º, I)</td></tr>
 <tr><td>Prestação de contas, contabilidade e obrigações fiscais</td><td>Cumprimento de obrigação legal ou regulatória (art. 7º, II)</td></tr>
@@ -3151,6 +3257,178 @@ function iniciarInclinacao(){
   addEventListener('pointermove', e => aplicar((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1), { passive:true });
   addEventListener('deviceorientation', e => { if (e.gamma == null) return; aplicar(Math.max(-1, Math.min(1, e.gamma / 30)), Math.max(-1, Math.min(1, (e.beta - 45) / 30))); }, { passive:true });
 }
+
+
+/* =============================================================
+   Fotos dos ministérios, história da igreja e transparência
+   ============================================================= */
+const fotosDe = id => D.fotos.filter(f => String(f.ministerio_id) === String(id)).sort((a, b) => b.id - a.id);
+const conteudoDe = chave => { const r = D.conteudo.find(c => c.chave === chave); try { return r ? JSON.parse(r.valor || '{}') : {}; } catch(e){ return {}; } };
+async function salvarConteudo(chave, obj){
+  const r = D.conteudo.find(c => c.chave === chave), valor = JSON.stringify(obj);
+  if (r) await db.alterar('conteudo', r.id, { valor }); else await db.inserir('conteudo', { chave, valor }, { retornar:false });
+}
+
+function miniGaleria(fs){
+  if (!fs.length) return '';
+  const img = f => `<img src="${esc(db.urlFoto(f.caminho))}" alt="${esc(f.legenda || '')}" loading="lazy">`;
+  if (fs.length < 3) return `<div class="mg"><div class="mg-trilho parado">${fs.map(img).join('')}</div></div>`;
+  const lista = fs.slice(0, 16), dur = Math.max(14, lista.length * 4);
+  return `<div class="mg" aria-hidden="true"><div class="mg-trilho" style="--dur:${dur}s">${lista.map(img).join('')}${lista.map(img).join('')}</div></div>`;
+}
+
+/* álbum em tela cheia, aberto ao tocar num ministério */
+let albumAt = { id:null, i:0 };
+function abrirAlbum(id, i = 0){
+  const fs = fotosDe(id), m = D.ministerios.find(x => x.id === id); if (!fs.length || !m) return;
+  albumAt = { id, i: Math.max(0, Math.min(i, fs.length - 1)) };
+  const f = fs[albumAt.i];
+  $('#layer').innerHTML = `<div class="album" role="dialog" aria-modal="true" aria-label="Fotos de ${esc(m.nome)}">
+    <div class="album-top"><b>${esc(m.nome)}</b><small>${albumAt.i + 1} de ${fs.length}</small><button class="album-x" onclick="fecharAlbum()" aria-label="Fechar">✕</button></div>
+    <div class="album-palco">
+      ${fs.length > 1 ? `<button class="album-nav esq" onclick="moverAlbum(-1)" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">${ICL.setaE}</svg></button>` : ''}
+      <img src="${esc(db.urlFoto(f.caminho))}" alt="${esc(f.legenda || 'Foto do ministério ' + m.nome)}">
+      ${fs.length > 1 ? `<button class="album-nav dir" onclick="moverAlbum(1)" aria-label="Próxima foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">${ICL.seta}</svg></button>` : ''}
+    </div>
+    <div class="album-leg">${esc(f.legenda || '')}</div>
+    <div class="album-tira">${fs.map((x, k) => `<button onclick="abrirAlbum(${id},${k})" aria-label="Foto ${k + 1}" aria-current="${k === albumAt.i}"><img src="${esc(db.urlFoto(x.caminho))}" alt="" loading="lazy"></button>`).join('')}</div>
+  </div>`;
+  const at = $('#layer .album-tira [aria-current="true"]'); if (at) at.scrollIntoView({ inline:'center', block:'nearest' });
+  const palco = $('#layer .album-palco'); let x0 = null;
+  palco.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive:true });
+  palco.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) moverAlbum(dx < 0 ? 1 : -1); x0 = null; });
+}
+function moverAlbum(d){ const n = fotosDe(albumAt.id).length; if (n) abrirAlbum(albumAt.id, (albumAt.i + d + n) % n); }
+function fecharAlbum(){ albumAt.id = null; $('#layer').innerHTML = ''; }
+addEventListener('keydown', e => { if (albumAt.id == null || !$('#layer .album')) return; if (e.key === 'Escape') fecharAlbum(); else if (e.key === 'ArrowRight') moverAlbum(1); else if (e.key === 'ArrowLeft') moverAlbum(-1); });
+
+/* reduz a foto antes de enviar (mais leve para o site e para o celular de quem vê) */
+function fotoGaleria(file){
+  const max = db.demo ? 900 : 1600, q = db.demo ? 0.72 : 0.82;
+  return new Promise((res, rej) => {
+    const i = new Image(), u = URL.createObjectURL(file);
+    i.onload = () => { const k = Math.min(1, max / Math.max(i.width, i.height)), c = document.createElement('canvas');
+      c.width = Math.round(i.width * k); c.height = Math.round(i.height * k); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(u); c.toBlob(b => b ? res(b) : rej(new Error('Não consegui preparar a foto.')), 'image/jpeg', q); };
+    i.onerror = () => { URL.revokeObjectURL(u); rej(new Error('Não consegui abrir uma das fotos. Use JPG ou PNG.')); };
+    i.src = u;
+  });
+}
+
+/* área restrita: cadastro das fotos */
+V.galeria = () => {
+  const mins = D.ministerios.slice().sort((a, b) => a.nome.localeCompare(b.nome)), total = D.fotos.length;
+  return `${migalha()}${ttl('Igreja', 'Fotos dos ministérios')}
+    <div class="stats"><div class="stat main"><span>Fotos publicadas</span><b>${total}</b></div><div class="stat"><span>Ministérios com fotos</span><b>${mins.filter(m => fotosDe(m.id).length).length} de ${mins.length}</b></div></div>
+    <div class="gal-lista">${mins.length ? mins.map(m => { const fs = fotosDe(m.id);
+      return `<article class="gal-it"><header><div><h3>${esc(m.nome)}</h3><span class="note">${fs.length} foto${fs.length === 1 ? '' : 's'}</span></div><button class="btn sm" onclick="formFotos(${m.id})">${fs.length ? 'Gerenciar fotos' : '+ Adicionar fotos'}</button></header>
+        ${fs.length ? `<div class="gal-tira">${fs.slice(0, 12).map(f => `<img src="${esc(db.urlFoto(f.caminho))}" alt="" loading="lazy">`).join('')}</div>` : '<p class="note" style="margin:0">Nenhuma foto ainda. No site, o ministério aparece com a ilustração padrão.</p>'}</article>`; }).join('') : vazio('Nenhum ministério cadastrado. Crie os ministérios em Ministérios.')}</div>
+    <p class="note">As fotos aparecem no site público: a mais recente vira a capa do ministério, as outras passam na faixa rolante e todas abrem num álbum ao tocar no ministério.</p>`;
+};
+function formFotos(mid){
+  const m = D.ministerios.find(x => x.id === mid); if (!m) return;
+  const fs = fotosDe(mid);
+  folha({ titulo:'Fotos: ' + m.nome, ok:'Enviar fotos',
+    topo: (fs.length ? `<div class="fotos-adm">${fs.map(f => `<figure><img src="${esc(db.urlFoto(f.caminho))}" alt=""><button type="button" class="rm" onclick="removerFoto(${f.id})" aria-label="Remover foto">✕</button>${f.legenda ? `<figcaption>${esc(f.legenda)}</figcaption>` : ''}</figure>`).join('')}</div>` : '<p class="note">Nenhuma foto ainda.</p>')
+      + '<p class="note">Escolha uma ou várias fotos de uma vez (até 20). Elas são reduzidas automaticamente antes de enviar.</p>',
+    campos:[ { id:'arqs', label:'Fotos', type:'file', accept:'image/*', multiple:true },
+      { id:'leg', label:'Legenda (opcional, vale para todas as fotos deste envio)', value:'', req:false, ph:'Ex.: Culto de Páscoa 2026' },
+      { id:'ok', type:'check', erro:'Confirme a autorização das pessoas que aparecem nas fotos.', label:'As pessoas que aparecem nas fotos autorizaram a publicação no site (no caso de crianças, o responsável legal).' } ],
+    salvar: async v => {
+      const arqs = (v.arqs || []).filter(f => /^image\//.test(f.type));
+      if (!arqs.length) throw new Error('Escolha pelo menos uma foto.');
+      if (arqs.length > 20) throw new Error('Envie no máximo 20 fotos por vez.');
+      let n = 0;
+      for (const f of arqs){ const blob = await fotoGaleria(f), caminho = await db.enviarFoto(blob);
+        await db.inserir('fotos', { ministerio_id: mid, caminho, legenda: v.leg }, { retornar:false }); n++; }
+      await atualizar(); toast(n + (n === 1 ? ' foto enviada' : ' fotos enviadas')); setTimeout(() => formFotos(mid), 60);
+    } });
+}
+const removerFoto = id => { const f = D.fotos.find(x => x.id === id); if (!f || !confirm('Remover esta foto do site?')) return;
+  tenta(async () => { await db.excluir('fotos', id); await db.excluirFoto(f.caminho); await atualizar(); setTimeout(() => formFotos(f.ministerio_id), 60); }, 'Foto removida'); };
+
+/* ---------- Nossa história ---------- */
+const paragrafos = t => String(t || '').split(/\n\s*\n/).map(x => x.trim()).filter(Boolean).map(x => `<p>${esc(x).replace(/\n/g, '<br>')}</p>`).join('');
+V.historia = () => { const h = conteudoDe('historia'), marcos = (h.marcos || []).slice().sort((a, b) => String(a.ano).localeCompare(String(b.ano)));
+  const vazio1 = !h.texto && !marcos.length;
+  return `<div class="lp">
+  <section class="lp-topo">${navPublica()}<div class="lp-in"><div class="lp-eyebrow" style="color:var(--side-muted)">Quem somos</div><h1>Nossa<br><span>história</span></h1><p>${esc(h.chamada || 'Como Deus tem conduzido a nossa caminhada até aqui.')}</p></div></section>
+  <section class="lp-corpo"><div class="lp-in"><article class="legal hist-texto">
+    ${h.fundacao ? `<div class="hist-fund"><span class="note">Desde</span><b>${esc(h.fundacao)}</b></div>` : ''}
+    ${vazio1 ? '<p>Em breve vamos contar aqui a história da nossa igreja.</p>' : paragrafos(h.texto)}
+    ${marcos.length ? `<h2>Linha do tempo</h2><ol class="linha">${marcos.map(x => `<li><span class="ano">${esc(x.ano)}</span><b>${esc(x.titulo)}</b>${x.texto ? `<p>${esc(x.texto)}</p>` : ''}</li>`).join('')}</ol>` : ''}
+    ${tem('secretaria') ? `<p><button class="lnk" onclick="go('secretaria-historia')">Editar a história →</button></p>` : ''}
+  </article></div></section>
+  ${rodapePublico()}
+</div>`; };
+V['secretaria-historia'] = () => { const h = conteudoDe('historia'), marcos = (h.marcos || []).map((x, i) => ({ ...x, i })).sort((a, b) => String(a.ano).localeCompare(String(b.ano)));
+  return `${cab('secretaria', 'historia', `<button class="btn ghost" onclick="go('historia')">Ver no site</button>`)}
+    <div class="card"><h3 class="sub" style="margin:0">Texto da história</h3>
+      <p class="note">${h.texto ? paragrafos(h.texto).replace(/<\/?p>/g, ' ').slice(0, 220) + '…' : 'Ainda não há texto.'}</p>
+      <div class="row" style="justify-content:flex-start"><button class="btn" onclick="formHistoria()">${h.texto ? 'Editar texto' : 'Escrever a história'}</button></div></div>
+    <div class="card"><div class="row"><h3 class="sub" style="margin:0">Linha do tempo</h3><button class="btn sm" onclick="formMarco()">+ Novo marco</button></div>
+      <div class="marcos-adm list">${marcos.length ? marcos.map(x => `<div class="item tap" onclick="formMarco(${x.i})"><div class="av">${esc(String(x.ano).slice(-2))}</div><div class="t"><b>${esc(x.ano)} · ${esc(x.titulo)}</b>${x.texto ? `<small>${esc(x.texto)}</small>` : ''}</div></div>`).join('') : vazio('Nenhum marco ainda. Ex.: fundação, primeiro templo, inauguração de um ministério.')}</div></div>`;
+};
+function formHistoria(){
+  const h = conteudoDe('historia');
+  folha({ titulo:'História da igreja', ok:'Salvar',
+    campos:[ { id:'fund', label:'Ano de fundação (opcional)', value:h.fundacao || '', req:false, ph:'Ex.: 2015' },
+      { id:'cham', label:'Frase de abertura (opcional)', value:h.chamada || '', req:false, ph:'Ex.: Uma família que nasceu de uma oração' },
+      { id:'txt', label:'Texto (deixe uma linha em branco entre os parágrafos)', type:'textarea', value:h.texto || '', req:false } ],
+    salvar: async v => { await salvarConteudo('historia', { ...h, fundacao:v.fund, chamada:v.cham, texto:v.txt }); await atualizar(); toast('História salva'); } });
+}
+function formMarco(i){
+  const h = conteudoDe('historia'), lista = (h.marcos || []).slice(), x = i != null ? lista[i] : {};
+  folha({ titulo: i != null ? 'Editar marco' : 'Novo marco', ok:'Salvar',
+    campos:[ { id:'ano', label:'Ano ou data', value:x.ano || '', ph:'Ex.: 2018' }, { id:'tit', label:'O que aconteceu', value:x.titulo || '', ph:'Ex.: Inauguração do templo' },
+      { id:'txt', label:'Detalhes (opcional)', type:'textarea', value:x.texto || '', req:false } ],
+    salvar: async v => { const novo = { ano:v.ano, titulo:v.tit, texto:v.txt }; if (i != null) lista[i] = novo; else lista.push(novo);
+      await salvarConteudo('historia', { ...h, marcos:lista }); await atualizar(); toast('Marco salvo'); },
+    excluir: i != null ? async () => { lista.splice(i, 1); await salvarConteudo('historia', { ...h, marcos:lista }); await atualizar(); toast('Marco excluído'); } : null });
+}
+
+/* ---------- Arrecadação e gastos (transparência) ---------- */
+let anoTransp = new Date().getFullYear(), transpCache = {}, transpCarregando = false;
+async function carregarTransp(forcar){
+  if (transpCarregando || (!forcar && transpCache[anoTransp])) return;
+  transpCarregando = true;
+  try { transpCache[anoTransp] = await db.transparencia(anoTransp); } catch(e){ transpCache[anoTransp] = { erro: e.message }; }
+  transpCarregando = false; if (tab === 'transparencia' || tab === 'tesouraria-transparencia') render();
+}
+function blocoTransp(d){
+  if (!d) return '<p class="note">Carregando…</p>';
+  if (d.erro) return `<p class="note">Não foi possível carregar agora. ${esc(d.erro)}</p>`;
+  if (!d.mostrar) return '<p>A igreja ainda não publicou a prestação de contas no site.</p>';
+  const atual = new Date(), ate = anoTransp === atual.getFullYear() ? atual.getMonth() + 1 : 12;
+  const rows = Array.from({ length: ate }, (_, k) => { const m = anoTransp + '-' + pad(k + 1), r = (d.meses || []).find(x => x.m === m) || {}; return { m, ent: +r.ent || 0, sai: +r.sai || 0 }; });
+  const ent = soma(rows, r => r.ent), sai = soma(rows, r => r.sai);
+  const lista = (tipo, cls, tit) => { const c = (d.categorias || []).filter(x => x.tipo === tipo).sort((a, b) => b.total - a.total), mx = Math.max(1, ...c.map(x => +x.total));
+    return `<div class="tc ${cls}"><h3>${tit}</h3>${c.length ? c.map(x => `<div class="tc-l"><span>${esc(x.categoria || 'Outros')}</span><b>${R(+x.total)}</b><span class="tc-b"><i style="width:${Math.max(3, Math.round(+x.total / mx * 100))}%"></i></span></div>`).join('') : '<p class="note">Nada lançado neste ano.</p>'}</div>`; };
+  return `<div class="stats"><div class="stat main"><span>Arrecadado em ${anoTransp}</span><b>${R(ent)}</b></div><div class="stat"><span>Gasto em ${anoTransp}</span><b class="out">${R(sai)}</b></div><div class="stat"><span>${ent - sai >= 0 ? 'Sobra do período' : 'Falta do período'}</span><b class="${ent - sai >= 0 ? 'in' : 'out'}">${R(Math.abs(ent - sai))}</b></div></div>
+    <div class="card"><h3 class="sub" style="margin:0">Mês a mês</h3>${graficoFluxo(rows, 960, 300)}</div>
+    <div class="transp-cats">${lista('entrada', 'ent', 'De onde veio')}${lista('saida', 'sai', 'Para onde foi')}</div>
+    ${d.nota ? `<p class="note" style="margin-top:14px">${esc(d.nota)}</p>` : ''}
+    <p class="note" style="margin-top:10px">Valores confirmados pela tesouraria. Mostramos só os totais por categoria, sem nomes nem dados de quem contribuiu.</p>`;
+}
+const seletorAno = () => { const a = new Date().getFullYear(); return `<label class="pick" for="anoTransp">Ano <select id="anoTransp" onchange="anoTransp=+this.value;render()">${[a, a - 1, a - 2].map(y => `<option value="${y}" ${y === anoTransp ? 'selected' : ''}>${y}</option>`).join('')}</select></label>`; };
+V.transparencia = () => `<div class="lp">
+  <section class="lp-topo">${navPublica()}<div class="lp-in"><div class="lp-eyebrow" style="color:var(--side-muted)">Prestação de contas</div><h1>Arrecadação<br><span>e gastos</span></h1><p>Como os dízimos, ofertas e doações estão sendo usados na obra da igreja.</p></div></section>
+  <section class="lp-corpo"><div class="lp-in"><div class="transp-top"><span class="note">Atualizado conforme a tesouraria registra os lançamentos.</span>${seletorAno()}</div>${blocoTransp(transpCache[anoTransp])}</div></section>
+  ${rodapePublico()}
+</div>`;
+V['tesouraria-transparencia'] = () => { const c = conteudoDe('transparencia'), mostrar = c.mostrar !== false;
+  return `${cab('tesouraria', 'transparencia', `<button class="btn ghost" onclick="go('transparencia')">Ver no site</button>`)}
+    <div class="card"><div class="row"><div><h3 class="sub" style="margin:0">${mostrar ? 'Publicado no site' : 'Oculto do site'}</h3><p class="note" style="margin:4px 0 0">${mostrar ? 'Qualquer visitante vê os totais de arrecadação e gastos por mês e por categoria.' : 'O site mostra que a prestação de contas ainda não foi publicada.'}</p></div>
+      <button class="btn ${mostrar ? 'ghost' : ''}" onclick="alternarTransp()">${mostrar ? 'Ocultar do site' : 'Publicar no site'}</button></div>
+      <div class="row" style="justify-content:flex-start;margin-top:10px"><button class="lnk" onclick="formNotaTransp()">${c.nota ? 'Editar a observação' : 'Adicionar uma observação'}</button></div></div>
+    <div class="transp-top"><h3 class="sub" style="margin:0">Como aparece no site</h3>${seletorAno()}</div>
+    ${blocoTransp(transpCache[anoTransp])}
+    <p class="note">Nunca aparecem descrições, nomes, comprovantes nem o lançamento de saldo inicial. Escolha bem os nomes das categorias, porque eles são públicos.</p>`;
+};
+const alternarTransp = () => tenta(async () => { const c = conteudoDe('transparencia'); await salvarConteudo('transparencia', { ...c, mostrar: c.mostrar === false }); transpCache = {}; await atualizar(); }, 'Preferência salva');
+function formNotaTransp(){ const c = conteudoDe('transparencia');
+  folha({ titulo:'Observação da prestação de contas', ok:'Salvar', campos:[{ id:'nota', label:'Aparece abaixo dos números no site', type:'textarea', value:c.nota || '', req:false, ph:'Ex.: Em março houve a reforma do telhado.' }],
+    salvar: async v => { await salvarConteudo('transparencia', { ...c, nota:v.nota }); transpCache = {}; await atualizar(); toast('Observação salva'); } }); }
 
 /* =============================================================
    Início
