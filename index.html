@@ -1079,11 +1079,12 @@ window.IGREJA_CONFIG = {
   emailPrivacidade: '',    // e-mail para pedidos sobre dados pessoais
   encarregado: '',         // nome de quem responde pelos dados (encarregado/DPO)
 
-  supabaseUrl: '',      // ex.: 'https://abcdefgh.supabase.co'
-  supabaseAnonKey: ''   // a chave "anon public" (pode ficar no site, é pública)
+  supabaseUrl: 'https://henhgevzzlzecbpmzvkg.supabase.co',
+  supabaseAnonKey: 'sb_publishable_ColOx98ohZb6GvhKgrpZig_C5eMY9l6'   // chave pública do site; a segurança fica nas regras do banco
 };
 
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" referrerpolicy="no-referrer"></script>
 <script>
 'use strict';
 /* =============================================================
@@ -1091,7 +1092,8 @@ window.IGREJA_CONFIG = {
    Dados: Supabase (produção) ou modo demonstração (local)
    ============================================================= */
 const CFG = window.IGREJA_CONFIG || {};
-const DEMO = !(CFG.supabaseUrl && CFG.supabaseAnonKey && window.supabase);
+const DEMO = !(CFG.supabaseUrl && CFG.supabaseAnonKey);
+if (!DEMO && !window.supabase){ document.addEventListener('DOMContentLoaded', () => { document.body.innerHTML = '<div style="max-width:420px;margin:18vh auto;padding:24px;text-align:center;font-family:system-ui;color:#e6e8ec;background:#0a1634;border:1px solid #d8b86c;border-radius:18px"><b style="font-size:1.2rem">Não foi possível conectar</b><p>Verifique sua internet e recarregue a página.</p><button onclick="location.reload()" style="margin-top:8px;padding:10px 20px;border-radius:99px;border:0;background:#d8b86c;color:#1a1405;font-weight:600">Recarregar</button></div>'; }); throw new Error('supabase-js não carregou'); }
 
 /* ---------- Setores e os "sites" de cada um ---------- */
 const SITES = {
@@ -1399,7 +1401,7 @@ function bancoDemo(){
 
 const db = DEMO ? bancoDemo() : bancoSupabase();
 const registrarAtividade = (acao, t, ref) => { try { if (DEMO) db.registrar(acao, t, ref); else db.inserir('auditoria', { quando:new Date().toISOString(), quem:(EU && EU.email) || 'visitante', acao, tabela:t || '', ref:ref == null ? '' : String(ref) }, { retornar:false }).catch(() => {}); } catch(e){} };
-if (!DEMO){ const ins0 = db.inserir.bind(db); ['inserir','alterar','excluir'].forEach(k => { const f0 = db[k].bind(db); db[k] = async (...a) => { const r = await f0(...a); if (a[0] !== 'auditoria') ins0('auditoria', { quando:new Date().toISOString(), quem:(EU && EU.email) || 'visitante', acao:({ inserir:'criou', alterar:'alterou', excluir:'excluiu' })[k], tabela:a[0], ref:String(k === 'inserir' ? ((r && r.id) ?? '') : a[1]) }, { retornar:false }).catch(() => {}); return r; }; }); }
+/* com o banco ligado, o próprio Supabase registra quem criou, alterou ou excluiu (gatilhos no banco) */
 
 /* =============================================================
    Estado e permissões
@@ -3138,7 +3140,7 @@ V.privacidade = () => { const ig = cfgv('nomeIgreja', 'nome da igreja'); return 
 </tbody></table></div>
 <p>Você pode retirar o consentimento a qualquer momento, sem custo. Isso não afeta o que já foi feito antes, e a retirada pode impedir serviços que dependem do dado (por exemplo, a carteirinha).</p>
 <h2>4. Com quem compartilhamos</h2>
-<p>Não vendemos nem alugamos dados pessoais. Podem ter acesso: a equipe autorizada da igreja, cada pessoa só ao setor que precisa; prestadores que guardam dados em nosso nome, como o serviço de banco de dados e de hospedagem e a contabilidade; e autoridades públicas, quando a lei exigir. Serviços externos de fontes e animações só são usados se você permitir (seção 9).</p>
+<p>Não vendemos nem alugamos dados pessoais. Podem ter acesso: a equipe autorizada da igreja, cada pessoa só ao setor que precisa; prestadores que guardam dados em nosso nome, como o banco de dados (Supabase, com servidores em São Paulo), a hospedagem do site (HostGator) e a contabilidade; e autoridades públicas, quando a lei exigir. Serviços externos de fontes e animações só são usados se você permitir (seção 9).</p>
 <h2>5. Crianças e adolescentes</h2>
 <p>Dados de menores de 18 anos só são guardados com o consentimento específico de um dos pais ou do responsável legal, sempre no melhor interesse do menor (LGPD, art. 14).</p>
 <h2>6. Por quanto tempo guardamos</h2>
@@ -3162,6 +3164,8 @@ V.privacidade = () => { const ig = cfgv('nomeIgreja', 'nome da igreja'); return 
 <tr><td>igreja-fx-v1</td><td>Guardar a intensidade dos efeitos visuais que você escolheu no celular</td><td>Necessário</td></tr>
 <tr><td>Dados do app e sessão (armazenamento local do navegador)</td><td>Manter você conectado e funcionar no modo demonstração. Com o banco seguro ligado, guarda apenas o código da sessão</td><td>Necessário</td></tr>
 <tr><td>Google Fonts (fonts.googleapis.com e fonts.gstatic.com)</td><td>Fontes de letra do site. Não grava cookie, mas recebe o seu endereço IP</td><td>Terceiros, só com a sua permissão</td></tr>
+<tr><td>Sessão de login (sb-…-auth-token)</td><td>Manter você conectado na área restrita, com segurança</td><td>Necessário</td></tr>
+<tr><td>jsDelivr (cdn.jsdelivr.net)</td><td>Entrega a biblioteca que conecta o site ao banco de dados. Recebe o seu endereço IP</td><td>Necessário</td></tr>
 <tr><td>cdnjs, da Cloudflare (cdnjs.cloudflare.com)</td><td>Biblioteca de animações (GSAP). Recebe o seu endereço IP</td><td>Terceiros, só com a sua permissão</td></tr>
 </tbody></table></div>
 <p>Mude a sua escolha a qualquer momento em <a href="#" onclick="event.preventDefault();prefCookies()">Preferências de cookies</a>.</p>

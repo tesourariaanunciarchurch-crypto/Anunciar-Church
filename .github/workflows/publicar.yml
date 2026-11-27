@@ -1,0 +1,44 @@
+# Publica o site na HostGator (via FTP) toda vez que o index.html muda no GitHub.
+# Configure uma vez em Settings > Secrets and variables > Actions:
+#   FTP_SERVIDOR  ex.: ftp.seudominio.com.br
+#   FTP_USUARIO   usuário FTP do cPanel
+#   FTP_SENHA     senha desse usuário FTP
+#   FTP_PASTA     (opcional) pasta no servidor; padrão: public_html/
+name: Publicar na HostGator
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      CONFIGURADO: ${{ secrets.FTP_SERVIDOR != '' && secrets.FTP_USUARIO != '' && secrets.FTP_SENHA != '' }}
+    steps:
+      - name: Avisar se o FTP ainda não foi configurado
+        if: env.CONFIGURADO != 'true'
+        run: echo "::warning::Cadastre FTP_SERVIDOR, FTP_USUARIO e FTP_SENHA em Settings > Secrets and variables > Actions para publicar na HostGator."
+
+      - uses: actions/checkout@v4
+        if: env.CONFIGURADO == 'true'
+
+      - name: Enviar o site por FTP
+        if: env.CONFIGURADO == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVIDOR }}
+          username: ${{ secrets.FTP_USUARIO }}
+          password: ${{ secrets.FTP_SENHA }}
+          protocol: ftps
+          server-dir: ${{ secrets.FTP_PASTA || 'public_html/' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            README.md
