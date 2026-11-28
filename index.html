@@ -1806,7 +1806,7 @@ function navPublica(){
     <nav class="lp-links" aria-label="Seções do site">
       <button onclick="irSecao('lp-ministerios')">Ministérios</button>
       <button onclick="irSecao('lp-missao')">Sobre nós</button>
-      <button onclick="irSecao('lp-historia')">História</button>
+      <button onclick="go('historia')">História</button>
       <button onclick="irSecao('lp-transparencia')">Transparência</button>
       <button onclick="irSecao('lp-agenda')">Agenda</button>
       <button onclick="go('contribuir')">Contribuir</button>
@@ -1824,7 +1824,7 @@ function rodapePublico(){
       <div class="lp-btns">${linkInsta('btn insta', SVG(IC.insta) + 'Siga no Instagram')}<button class="btn" onclick="go('contribuir')">Contribuir<svg class="lp-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">${ICL.seta}</svg></button></div>
     </div></section>
     <footer class="lp-rodape"><div class="lp-in"><span>© ${new Date().getFullYear()} ${esc(CFG.nomeIgreja || 'Igreja')}</span>${linkInsta('lp-insta', SVG(IC.insta) + '@' + esc(CFG.instagram))}
-      <nav class="lp-legal" aria-label="Informações legais"><button onclick="irSecao('lp-historia')">Nossa história</button><button onclick="irSecao('lp-transparencia')">Arrecadação e gastos</button><button onclick="go('privacidade')">Política de Privacidade</button><button onclick="go('termos')">Termos de Uso</button><button onclick="go('meus-dados')">Seus direitos (LGPD)</button><button onclick="prefCookies()">Preferências de cookies</button></nav></div></footer>`;
+      <nav class="lp-legal" aria-label="Informações legais"><button onclick="go('historia')">Nossa história</button><button onclick="irSecao('lp-transparencia')">Arrecadação e gastos</button><button onclick="go('privacidade')">Política de Privacidade</button><button onclick="go('termos')">Termos de Uso</button><button onclick="go('meus-dados')">Seus direitos (LGPD)</button><button onclick="prefCookies()">Preferências de cookies</button></nav></div></footer>`;
 }
 
 V.inicio = () => {
@@ -1880,7 +1880,7 @@ V.inicio = () => {
     <section class="lp-missao" id="lp-missao"><div class="lp-in">
       <div><div class="lp-rot">Sobre nós</div><h2>Nossa missão</h2>
         <p>Queremos ajudar cada pessoa a encontrar Jesus, crescer na fé e viver o Evangelho no dia a dia, servindo a família, o bairro e a cidade.</p>
-        <div class="lp-acoes" style="margin:4px 0 18px"><button class="btn" onclick="irSecao('lp-historia')">Conheça nossa história<svg class="lp-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">${ICL.seta}</svg></button><button class="lnk" onclick="irSecao('lp-transparencia')">Arrecadação e gastos →</button></div>
+        <div class="lp-acoes" style="margin:4px 0 18px"><button class="btn" onclick="go('historia')">Conheça nossa história<svg class="lp-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">${ICL.seta}</svg></button><button class="lnk" onclick="irSecao('lp-transparencia')">Arrecadação e gastos →</button></div>
         <div class="lp-num">
           <div><i>${ICO('pessoas')}</i><b>${mins.length}</b><span>ministérios em atividade</span></div>
           <div><i>${ICO('calendario')}</i><b>${evMes}</b><span>eventos em ${MESES[new Date().getMonth()]}</span></div>
@@ -1890,7 +1890,6 @@ V.inicio = () => {
       <figure class="lp-citacao" style="margin:0"><span class="aspas">“</span><q>Assim também a fé, se não tiver as obras, é morta em si mesma.</q><small>Tiago 2:17</small>${RAMO}</figure>
     </div></section>
 
-    ${historiaHome()}
     ${transpHome()}
     ${rodapePublico()}
   </div>`;
@@ -3233,7 +3232,7 @@ function render(){
   $('#shell').classList.toggle('restrito', !!EU);
 
   const item = (rota, nome, ic, n, cls='') => `<button class="${cls}" title="${esc(nome)}" ${rota===tab ? 'aria-current="page"' : ''} onclick="go('${rota}')">${ic ? SVG(IC[ic]) : ''}<span>${nome}</span>${n ? `<span class="count">${n}</span>` : ''}</button>`;
-  const igreja = `<div class="grp-t">${EU ? 'Site da igreja' : 'Igreja'}</div>${item('inicio','Início','inicio')}<button onclick="document.body.classList.remove('menu-aberto');irSecao('lp-historia')">${SVG(IC.livro)}<span>Nossa história</span></button><button onclick="document.body.classList.remove('menu-aberto');irSecao('lp-transparencia')">${SVG(IC.tesouraria)}<span>Arrecadação e gastos</span></button>${item('contribuir','Contribuir','contribuir')}${linkInsta('', SVG(IC.insta) + '<span>Instagram</span>')}`;
+  const igreja = `<div class="grp-t">${EU ? 'Site da igreja' : 'Igreja'}</div>${item('inicio','Início','inicio')}${item('historia','Nossa história','livro')}<button onclick="document.body.classList.remove('menu-aberto');irSecao('lp-transparencia')">${SVG(IC.tesouraria)}<span>Arrecadação e gastos</span></button>${item('contribuir','Contribuir','contribuir')}${linkInsta('', SVG(IC.insta) + '<span>Instagram</span>')}`;
   let menu = '';
   if (EU){
     /* só aparece o que esta pessoa pode acessar (as regras do banco garantem o mesmo) */
@@ -3792,7 +3791,7 @@ V.historia = () => { const h = conteudoDe('historia'), marcos = (h.marcos || [])
   ${rodapePublico()}
 </div>`; };
 V['secretaria-historia'] = () => { const h = conteudoDe('historia'), marcos = (h.marcos || []).map((x, i) => ({ ...x, i })).sort((a, b) => String(a.ano).localeCompare(String(b.ano)));
-  return `${cab('secretaria', 'historia', `<button class="btn ghost" onclick="irSecao('lp-historia')">Ver no site</button>`)}
+  return `${cab('secretaria', 'historia', `<button class="btn ghost" onclick="go('historia')">Ver no site</button>`)}
     <div class="card"><h3 class="sub" style="margin:0">Texto da história</h3>
       <p class="note">${h.texto ? paragrafos(h.texto).replace(/<\/?p>/g, ' ').slice(0, 220) + '…' : 'Ainda não há texto.'}</p>
       <div class="row" style="justify-content:flex-start"><button class="btn" onclick="formHistoria()">${h.texto ? 'Editar texto' : 'Escrever a história'}</button></div></div>
