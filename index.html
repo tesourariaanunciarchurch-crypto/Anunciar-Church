@@ -813,6 +813,23 @@ body:not(.publico) #progresso{display:none}
 .tc.ent .tc-b i{background:#2f7d55}.tc.sai .tc-b i{background:#b0752a}
 .marcos-adm{display:flex;flex-direction:column;gap:8px}
 .lp-links button{white-space:nowrap}
+
+/* ---------- Página inicial: história e prestação de contas ---------- */
+.lp-hist{padding:70px 0;background:var(--paper)}
+.lp-hist .lp-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:start}
+.lp-hist h2,.lp-transp h2{font-family:var(--f-display);font-weight:500;font-size:2.3rem;margin:6px 0 14px;line-height:1.1}
+.lp-hist .hist-texto p{font-size:.95rem;color:#3d433f;max-width:36rem}
+.lp-hist .hist-fund{margin-bottom:18px}
+.lp-hist .linha{margin-top:6px}
+.lp-hist .vazio-sec{color:var(--muted);font-size:.92rem}
+.lp-transp{padding:70px 0 60px;background:var(--bg)}
+.transp-corpo{display:flex;flex-direction:column;gap:14px}
+.transp-corpo .transp-cats{margin-top:0}
+.transp-corpo > .note{margin:0}
+@media (max-width:600px){.transp-corpo .stat.main{grid-column:1/-1}}
+.lp-transp .transp-top{align-items:flex-end}
+.lp-transp .transp-top p{font-size:.86rem;color:#3d433f;max-width:34rem;margin:0}
+@media (max-width:900px){.lp-hist .lp-in{grid-template-columns:1fr;gap:28px}.lp-hist,.lp-transp{padding:48px 0}}
 </style></head><body>
 
 <div class="shell" id="shell">
@@ -1481,8 +1498,8 @@ function navPublica(){
     <nav class="lp-links" aria-label="Seções do site">
       <button onclick="irSecao('lp-ministerios')">Ministérios</button>
       <button onclick="irSecao('lp-missao')">Sobre nós</button>
-      <button onclick="go('historia')">História</button>
-      <button onclick="go('transparencia')">Transparência</button>
+      <button onclick="irSecao('lp-historia')">História</button>
+      <button onclick="irSecao('lp-transparencia')">Transparência</button>
       <button onclick="irSecao('lp-agenda')">Agenda</button>
       <button onclick="go('contribuir')">Contribuir</button>
     </nav>
@@ -1499,7 +1516,7 @@ function rodapePublico(){
       <button class="btn" onclick="go('contribuir')">Contribuir<svg class="lp-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">${ICL.seta}</svg></button>
     </div></section>
     <footer class="lp-rodape"><div class="lp-in"><span>© ${new Date().getFullYear()} ${esc(CFG.nomeIgreja || 'Igreja')}</span>
-      <nav class="lp-legal" aria-label="Informações legais"><button onclick="go('historia')">Nossa história</button><button onclick="go('transparencia')">Arrecadação e gastos</button><button onclick="go('privacidade')">Política de Privacidade</button><button onclick="go('termos')">Termos de Uso</button><button onclick="go('meus-dados')">Seus direitos (LGPD)</button><button onclick="prefCookies()">Preferências de cookies</button></nav></div></footer>`;
+      <nav class="lp-legal" aria-label="Informações legais"><button onclick="irSecao('lp-historia')">Nossa história</button><button onclick="irSecao('lp-transparencia')">Arrecadação e gastos</button><button onclick="go('privacidade')">Política de Privacidade</button><button onclick="go('termos')">Termos de Uso</button><button onclick="go('meus-dados')">Seus direitos (LGPD)</button><button onclick="prefCookies()">Preferências de cookies</button></nav></div></footer>`;
 }
 
 V.inicio = () => {
@@ -1549,7 +1566,7 @@ V.inicio = () => {
     <section class="lp-missao" id="lp-missao"><div class="lp-in">
       <div><div class="lp-rot">Sobre nós</div><h2>Nossa missão</h2>
         <p>Queremos ajudar cada pessoa a encontrar Jesus, crescer na fé e viver o Evangelho no dia a dia, servindo a família, o bairro e a cidade.</p>
-        <div class="lp-acoes" style="margin:4px 0 18px"><button class="btn" onclick="go('historia')">Conheça nossa história<svg class="lp-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">${ICL.seta}</svg></button><button class="lnk" onclick="go('transparencia')">Arrecadação e gastos →</button></div>
+        <div class="lp-acoes" style="margin:4px 0 18px"><button class="btn" onclick="irSecao('lp-historia')">Conheça nossa história<svg class="lp-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">${ICL.seta}</svg></button><button class="lnk" onclick="irSecao('lp-transparencia')">Arrecadação e gastos →</button></div>
         <div class="lp-num">
           <div><i>${ICO('pessoas')}</i><b>${mins.length}</b><span>ministérios em atividade</span></div>
           <div><i>${ICO('calendario')}</i><b>${evMes}</b><span>eventos em ${MESES[new Date().getMonth()]}</span></div>
@@ -1558,6 +1575,9 @@ V.inicio = () => {
       <div class="lp-foto">${arteMissao()}</div>
       <figure class="lp-citacao" style="margin:0"><span class="aspas">“</span><q>Assim também a fé, se não tiver as obras, é morta em si mesma.</q><small>Tiago 2:17</small>${RAMO}</figure>
     </div></section>
+
+    ${historiaHome()}
+    ${transpHome()}
 
     <section class="lp-eventos" id="lp-agenda"><div class="lp-in">
       <div><h2>Próximos eventos</h2>${tem('secretaria') ? `<button class="lnk" onclick="go('secretaria-agenda')">Gerenciar agenda →</button>` : ''}</div>
@@ -2830,7 +2850,7 @@ function render(){
   $('#shell').classList.toggle('restrito', !!EU);
 
   const item = (rota, nome, ic, n, cls='') => `<button class="${cls}" ${rota===tab ? 'aria-current="page"' : ''} onclick="go('${rota}')">${ic ? SVG(IC[ic]) : ''}<span>${nome}</span>${n ? `<span class="count">${n}</span>` : ''}</button>`;
-  let menu = `<div class="grp-t">Igreja</div>${item('inicio','Início','inicio')}${item('historia','Nossa história','livro')}${item('transparencia','Arrecadação e gastos','tesouraria')}${item('contribuir','Contribuir','contribuir')}`;
+  let menu = `<div class="grp-t">Igreja</div>${item('inicio','Início','inicio')}<button onclick="document.body.classList.remove('menu-aberto');irSecao('lp-historia')">${SVG(IC.livro)}<span>Nossa história</span></button><button onclick="document.body.classList.remove('menu-aberto');irSecao('lp-transparencia')">${SVG(IC.tesouraria)}<span>Arrecadação e gastos</span></button>${item('contribuir','Contribuir','contribuir')}`;
   if (EU){
     menu += `<div class="grp-t">${SVG(IC.cadeado).replace('<svg','<svg width="12" height="12"')} Área restrita</div>${item('painel','Painel','painel')}`;
     setoresVisiveis().forEach(s => {
@@ -2859,8 +2879,8 @@ function render(){
   $('#main').innerHTML = publico ? html : `<div class="wrap">${html}</div>`;
   if (tab === 'membros-cadastro') listaMembros();
   if (tab === 'setores-hierarquia') centralizarOrg();
-  if (tab === 'tesouraria-fluxo' || tab === 'painel' || tab === 'transparencia' || tab === 'tesouraria-transparencia') ligarTooltip();
-  if (tab === 'transparencia' || tab === 'tesouraria-transparencia') carregarTransp();
+  if (['tesouraria-fluxo','painel','transparencia','tesouraria-transparencia','inicio'].includes(tab)) ligarTooltip();
+  if (['transparencia','tesouraria-transparencia','inicio'].includes(tab)) carregarTransp();
   zerarInatividade();
   montarTabBar();
   animarTela(false);
@@ -3348,6 +3368,21 @@ const removerFoto = id => { const f = D.fotos.find(x => x.id === id); if (!f || 
   tenta(async () => { await db.excluir('fotos', id); await db.excluirFoto(f.caminho); await atualizar(); setTimeout(() => formFotos(f.ministerio_id), 60); }, 'Foto removida'); };
 
 /* ---------- Nossa história ---------- */
+const historiaHome = () => { const h = conteudoDe('historia'), marcos = (h.marcos || []).slice().sort((a, b) => String(a.ano).localeCompare(String(b.ano)));
+  const ps = String(h.texto || '').split(/\n\s*\n/).map(x => x.trim()).filter(Boolean), resumo = ps.slice(0, 3).join('\n\n'), mais = ps.length > 3;
+  return `<section class="lp-hist" id="lp-historia"><div class="lp-in">
+    <div><div class="lp-rot">Quem somos</div><h2>Nossa história</h2>
+      ${h.fundacao ? `<div class="hist-fund"><span class="note">Desde</span><b>${esc(h.fundacao)}</b></div>` : ''}
+      <div class="hist-texto">${ps.length ? paragrafos(resumo) : `<p class="vazio-sec">${esc(h.chamada || 'Em breve vamos contar aqui a história da nossa igreja.')}</p>`}</div>
+      ${mais ? `<button class="btn" onclick="go('historia')">Ler a história completa<svg class="lp-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">${ICL.seta}</svg></button>` : ''}
+      ${tem('secretaria') ? `<p><button class="lnk" onclick="go('secretaria-historia')">Editar a história →</button></p>` : ''}</div>
+    <div>${marcos.length ? `<div class="lp-rot">Linha do tempo</div><ol class="linha">${marcos.map(x => `<li><span class="ano">${esc(x.ano)}</span><b>${esc(x.titulo)}</b>${x.texto ? `<p>${esc(x.texto)}</p>` : ''}</li>`).join('')}</ol>` : ''}</div>
+  </div></section>`; };
+const transpHome = () => `<section class="lp-transp" id="lp-transparencia"><div class="lp-in">
+    <div class="transp-top"><div><div class="lp-rot">Prestação de contas</div><h2>Arrecadação e gastos</h2><p>Como os dízimos, ofertas e doações estão sendo usados na obra da igreja.</p></div>${seletorAno()}</div>
+    <div id="lp-transp-corpo">${blocoTransp(transpCache[anoTransp])}</div>
+    ${tem('tesouraria') ? `<p><button class="lnk" onclick="go('tesouraria-transparencia')">Gerenciar o que aparece aqui →</button></p>` : ''}
+  </div></section>`;
 const paragrafos = t => String(t || '').split(/\n\s*\n/).map(x => x.trim()).filter(Boolean).map(x => `<p>${esc(x).replace(/\n/g, '<br>')}</p>`).join('');
 V.historia = () => { const h = conteudoDe('historia'), marcos = (h.marcos || []).slice().sort((a, b) => String(a.ano).localeCompare(String(b.ano)));
   const vazio1 = !h.texto && !marcos.length;
@@ -3362,7 +3397,7 @@ V.historia = () => { const h = conteudoDe('historia'), marcos = (h.marcos || [])
   ${rodapePublico()}
 </div>`; };
 V['secretaria-historia'] = () => { const h = conteudoDe('historia'), marcos = (h.marcos || []).map((x, i) => ({ ...x, i })).sort((a, b) => String(a.ano).localeCompare(String(b.ano)));
-  return `${cab('secretaria', 'historia', `<button class="btn ghost" onclick="go('historia')">Ver no site</button>`)}
+  return `${cab('secretaria', 'historia', `<button class="btn ghost" onclick="irSecao('lp-historia')">Ver no site</button>`)}
     <div class="card"><h3 class="sub" style="margin:0">Texto da história</h3>
       <p class="note">${h.texto ? paragrafos(h.texto).replace(/<\/?p>/g, ' ').slice(0, 220) + '…' : 'Ainda não há texto.'}</p>
       <div class="row" style="justify-content:flex-start"><button class="btn" onclick="formHistoria()">${h.texto ? 'Editar texto' : 'Escrever a história'}</button></div></div>
@@ -3393,7 +3428,7 @@ async function carregarTransp(forcar){
   if (transpCarregando || (!forcar && transpCache[anoTransp])) return;
   transpCarregando = true;
   try { transpCache[anoTransp] = await db.transparencia(anoTransp); } catch(e){ transpCache[anoTransp] = { erro: e.message }; }
-  transpCarregando = false; if (tab === 'transparencia' || tab === 'tesouraria-transparencia') render();
+  transpCarregando = false; atualizarTransp();
 }
 function blocoTransp(d){
   if (!d) return '<p class="note">Carregando…</p>';
@@ -3404,20 +3439,26 @@ function blocoTransp(d){
   const ent = soma(rows, r => r.ent), sai = soma(rows, r => r.sai);
   const lista = (tipo, cls, tit) => { const c = (d.categorias || []).filter(x => x.tipo === tipo).sort((a, b) => b.total - a.total), mx = Math.max(1, ...c.map(x => +x.total));
     return `<div class="tc ${cls}"><h3>${tit}</h3>${c.length ? c.map(x => `<div class="tc-l"><span>${esc(x.categoria || 'Outros')}</span><b>${R(+x.total)}</b><span class="tc-b"><i style="width:${Math.max(3, Math.round(+x.total / mx * 100))}%"></i></span></div>`).join('') : '<p class="note">Nada lançado neste ano.</p>'}</div>`; };
-  return `<div class="stats"><div class="stat main"><span>Arrecadado em ${anoTransp}</span><b>${R(ent)}</b></div><div class="stat"><span>Gasto em ${anoTransp}</span><b class="out">${R(sai)}</b></div><div class="stat"><span>${ent - sai >= 0 ? 'Sobra do período' : 'Falta do período'}</span><b class="${ent - sai >= 0 ? 'in' : 'out'}">${R(Math.abs(ent - sai))}</b></div></div>
-    <div class="card"><h3 class="sub" style="margin:0">Mês a mês</h3>${graficoFluxo(rows, 960, 300)}</div>
+  return `<div class="transp-corpo"><div class="stats"><div class="stat main"><span>Arrecadado em ${anoTransp}</span><b>${R(ent)}</b></div><div class="stat"><span>Gasto em ${anoTransp}</span><b class="out">${R(sai)}</b></div><div class="stat"><span>${ent - sai >= 0 ? 'Sobra do período' : 'Falta do período'}</span><b class="${ent - sai >= 0 ? 'in' : 'out'}">${R(Math.abs(ent - sai))}</b></div></div>
+    <div class="card"><h3 class="sub" style="margin:0">Mês a mês</h3>${innerWidth < 700 ? graficoFluxo(rows, 420, 260) : graficoFluxo(rows, 960, 300)}</div>
     <div class="transp-cats">${lista('entrada', 'ent', 'De onde veio')}${lista('saida', 'sai', 'Para onde foi')}</div>
-    ${d.nota ? `<p class="note" style="margin-top:14px">${esc(d.nota)}</p>` : ''}
-    <p class="note" style="margin-top:10px">Valores confirmados pela tesouraria. Mostramos só os totais por categoria, sem nomes nem dados de quem contribuiu.</p>`;
+    ${d.nota ? `<p class="note">${esc(d.nota)}</p>` : ''}
+    <p class="note" style="margin:0">Valores confirmados pela tesouraria. Mostramos só os totais por categoria, sem nomes nem dados de quem contribuiu.</p></div>`;
 }
-const seletorAno = () => { const a = new Date().getFullYear(); return `<label class="pick" for="anoTransp">Ano <select id="anoTransp" onchange="anoTransp=+this.value;render()">${[a, a - 1, a - 2].map(y => `<option value="${y}" ${y === anoTransp ? 'selected' : ''}>${y}</option>`).join('')}</select></label>`; };
+function atualizarTransp(){
+  const alvo = tab === 'inicio' && document.getElementById('lp-transp-corpo');
+  if (alvo){ alvo.innerHTML = blocoTransp(transpCache[anoTransp]); ligarTooltip(); }
+  else if (tab === 'transparencia' || tab === 'tesouraria-transparencia') render();
+}
+function trocarAnoTransp(y){ anoTransp = +y; if (transpCache[anoTransp]) atualizarTransp(); else { atualizarTransp(); carregarTransp(); } }
+const seletorAno = () => { const a = new Date().getFullYear(); return `<label class="pick" for="anoTransp">Ano <select id="anoTransp" onchange="trocarAnoTransp(this.value)">${[a, a - 1, a - 2].map(y => `<option value="${y}" ${y === anoTransp ? 'selected' : ''}>${y}</option>`).join('')}</select></label>`; };
 V.transparencia = () => `<div class="lp">
   <section class="lp-topo">${navPublica()}<div class="lp-in"><div class="lp-eyebrow" style="color:var(--side-muted)">Prestação de contas</div><h1>Arrecadação<br><span>e gastos</span></h1><p>Como os dízimos, ofertas e doações estão sendo usados na obra da igreja.</p></div></section>
   <section class="lp-corpo"><div class="lp-in"><div class="transp-top"><span class="note">Atualizado conforme a tesouraria registra os lançamentos.</span>${seletorAno()}</div>${blocoTransp(transpCache[anoTransp])}</div></section>
   ${rodapePublico()}
 </div>`;
 V['tesouraria-transparencia'] = () => { const c = conteudoDe('transparencia'), mostrar = c.mostrar !== false;
-  return `${cab('tesouraria', 'transparencia', `<button class="btn ghost" onclick="go('transparencia')">Ver no site</button>`)}
+  return `${cab('tesouraria', 'transparencia', `<button class="btn ghost" onclick="irSecao('lp-transparencia')">Ver no site</button>`)}
     <div class="card"><div class="row"><div><h3 class="sub" style="margin:0">${mostrar ? 'Publicado no site' : 'Oculto do site'}</h3><p class="note" style="margin:4px 0 0">${mostrar ? 'Qualquer visitante vê os totais de arrecadação e gastos por mês e por categoria.' : 'O site mostra que a prestação de contas ainda não foi publicada.'}</p></div>
       <button class="btn ${mostrar ? 'ghost' : ''}" onclick="alternarTransp()">${mostrar ? 'Ocultar do site' : 'Publicar no site'}</button></div>
       <div class="row" style="justify-content:flex-start;margin-top:10px"><button class="lnk" onclick="formNotaTransp()">${c.nota ? 'Editar a observação' : 'Adicionar uma observação'}</button></div></div>
