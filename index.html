@@ -1083,6 +1083,29 @@ body.restrito .conta .av img{width:100%;height:100%;object-fit:cover;border-radi
   body .toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
   body.publico .lp-rodape{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 }
+
+/* ---------- Instagram da igreja ---------- */
+.insta-ic{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;color:inherit;border:1px solid currentColor;opacity:.85;text-decoration:none;transition:opacity .2s,transform .2s}
+.insta-ic:hover{opacity:1;transform:translateY(-1px)}
+.insta-ic svg{width:19px;height:19px}
+.lp-cta{display:flex;align-items:center;gap:12px}
+.lp-final .lp-btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn.insta{background:linear-gradient(45deg,#f9ce34,#ee2a7b 45%,#6228d7);color:#fff;border:0;display:inline-flex;align-items:center;gap:10px}
+.btn.insta:hover{filter:brightness(1.08)}
+.btn.insta,.btn.insta:hover,.lp-final .btn.insta{text-decoration:none;color:#fff}
+.lp-cta .btn{white-space:nowrap}
+.lp-cta{gap:10px}
+.lp-links{gap:clamp(10px,1.6vw,22px)}
+.btn.insta svg{width:18px;height:18px}
+.lp-insta{display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none;opacity:.9}
+.lp-insta:hover{opacity:1;text-decoration:underline}
+.lp-insta svg{width:18px;height:18px}
+@media (max-width:899px){.lp-cta .insta-ic{display:none}}
+.menu > a{display:flex;align-items:center;gap:12px;padding:9px 26px;color:var(--side-ink);text-decoration:none;font-family:var(--f-body);font-size:.9rem}
+.menu > a svg{width:18px;height:18px;flex:none;color:var(--side-muted)}
+.menu > a:hover{background:rgba(255,255,255,.08)}
+body.restrito .menu > a{color:#f4f3ff;border-radius:14px;padding:10px 12px;font-size:.86rem;font-weight:500}
+body.restrito .menu > a svg{color:#fff;opacity:.85}
 </style></head><body>
 
 <div class="shell" id="shell">
@@ -1109,6 +1132,7 @@ body.restrito .conta .av img{width:100%;height:100%;object-fit:cover;border-radi
 // (dados de exemplo salvos só no aparelho).
 window.IGREJA_CONFIG = {
   nomeIgreja: 'Anunciar Church',
+  instagram: 'anunciarchurch',   // @ do Instagram da igreja (sem o @)
   subtitulo: 'Avisos, contribuições e gestão',
 
   // Supabase > Project Settings > API
@@ -1248,6 +1272,7 @@ const IC = {
   sair:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>',
   chave:'<circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L21 2m-4 4l3 3m-6-1l2 2"/>',
   lapis:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  insta:'<rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/>',
   cadeado:'<rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
   relogio:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   local:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
@@ -1771,6 +1796,9 @@ function arteMissao(){
 const RAMO = `<svg class="ramo" viewBox="0 0 120 180" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M100 178 C80 130 70 80 40 10"/><path d="M88 140 c-18 -4 -28 -16 -30 -30 c14 4 26 14 30 30z"/><path d="M80 110 c-16 -6 -24 -18 -24 -32 c13 6 22 17 24 32z"/><path d="M70 82 c-14 -6 -20 -18 -18 -30 c11 6 18 16 18 30z"/><path d="M92 124 c14 -10 26 -10 30 -6 c-8 8 -18 10 -30 6z"/><path d="M78 96 c12 -10 22 -12 28 -8 c-6 8 -16 11 -28 8z"/><path d="M62 60 c10 -10 18 -12 24 -9 c-5 7 -13 10 -24 9z"/></svg>`;
 
 let lpPag = 0;
+
+const instaUrl = () => CFG.instagram ? 'https://www.instagram.com/' + encodeURIComponent(CFG.instagram) + '/' : '';
+const linkInsta = (cls, conteudo, rotulo) => instaUrl() ? `<a class="${cls}" href="${instaUrl()}" target="_blank" rel="noopener noreferrer" aria-label="${esc(rotulo || 'Instagram da igreja (abre em nova aba)')}">${conteudo}</a>` : '';
 function navPublica(){
   const nome = CFG.nomeIgreja || 'Igreja';
   return `<header class="lp-nav"><div class="lp-in">
@@ -1783,7 +1811,7 @@ function navPublica(){
       <button onclick="irSecao('lp-agenda')">Agenda</button>
       <button onclick="go('contribuir')">Contribuir</button>
     </nav>
-    <div class="lp-cta">${EU ? `<button class="btn" onclick="go('painel')">Painel</button>` : `<button class="btn" onclick="entrar()">Área restrita</button>`}
+    <div class="lp-cta">${linkInsta('insta-ic', SVG(IC.insta))}${EU ? `<button class="btn" onclick="go('painel')">Painel</button>` : `<button class="btn" onclick="entrar()">Área restrita</button>`}
       <button class="lp-burger" onclick="document.body.classList.add('menu-aberto')" aria-label="Abrir menu">${ICO('menu')}</button></div>
   </div></header>`;
 }
@@ -1793,9 +1821,9 @@ function rodapePublico(){
       <span class="lp-pomba">${ICO('pomba')}</span>
       <h2>Dê o primeiro passo<br>e caminhe com a gente</h2>
       <p>Venha a um culto, conheça um ministério ou contribua com a obra da igreja.</p>
-      <button class="btn" onclick="go('contribuir')">Contribuir<svg class="lp-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">${ICL.seta}</svg></button>
+      <div class="lp-btns">${linkInsta('btn insta', SVG(IC.insta) + 'Siga no Instagram')}<button class="btn" onclick="go('contribuir')">Contribuir<svg class="lp-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">${ICL.seta}</svg></button></div>
     </div></section>
-    <footer class="lp-rodape"><div class="lp-in"><span>© ${new Date().getFullYear()} ${esc(CFG.nomeIgreja || 'Igreja')}</span>
+    <footer class="lp-rodape"><div class="lp-in"><span>© ${new Date().getFullYear()} ${esc(CFG.nomeIgreja || 'Igreja')}</span>${linkInsta('lp-insta', SVG(IC.insta) + '@' + esc(CFG.instagram))}
       <nav class="lp-legal" aria-label="Informações legais"><button onclick="irSecao('lp-historia')">Nossa história</button><button onclick="irSecao('lp-transparencia')">Arrecadação e gastos</button><button onclick="go('privacidade')">Política de Privacidade</button><button onclick="go('termos')">Termos de Uso</button><button onclick="go('meus-dados')">Seus direitos (LGPD)</button><button onclick="prefCookies()">Preferências de cookies</button></nav></div></footer>`;
 }
 
@@ -3205,7 +3233,7 @@ function render(){
   $('#shell').classList.toggle('restrito', !!EU);
 
   const item = (rota, nome, ic, n, cls='') => `<button class="${cls}" title="${esc(nome)}" ${rota===tab ? 'aria-current="page"' : ''} onclick="go('${rota}')">${ic ? SVG(IC[ic]) : ''}<span>${nome}</span>${n ? `<span class="count">${n}</span>` : ''}</button>`;
-  const igreja = `<div class="grp-t">${EU ? 'Site da igreja' : 'Igreja'}</div>${item('inicio','Início','inicio')}<button onclick="document.body.classList.remove('menu-aberto');irSecao('lp-historia')">${SVG(IC.livro)}<span>Nossa história</span></button><button onclick="document.body.classList.remove('menu-aberto');irSecao('lp-transparencia')">${SVG(IC.tesouraria)}<span>Arrecadação e gastos</span></button>${item('contribuir','Contribuir','contribuir')}`;
+  const igreja = `<div class="grp-t">${EU ? 'Site da igreja' : 'Igreja'}</div>${item('inicio','Início','inicio')}<button onclick="document.body.classList.remove('menu-aberto');irSecao('lp-historia')">${SVG(IC.livro)}<span>Nossa história</span></button><button onclick="document.body.classList.remove('menu-aberto');irSecao('lp-transparencia')">${SVG(IC.tesouraria)}<span>Arrecadação e gastos</span></button>${item('contribuir','Contribuir','contribuir')}${linkInsta('', SVG(IC.insta) + '<span>Instagram</span>')}`;
   let menu = '';
   if (EU){
     /* só aparece o que esta pessoa pode acessar (as regras do banco garantem o mesmo) */
