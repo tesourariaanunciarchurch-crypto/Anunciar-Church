@@ -830,11 +830,229 @@ body:not(.publico) #progresso{display:none}
 .lp-transp .transp-top{align-items:flex-end}
 .lp-transp .transp-top p{font-size:.86rem;color:#3d433f;max-width:34rem;margin:0}
 @media (max-width:900px){.lp-hist .lp-in{grid-template-columns:1fr;gap:28px}.lp-hist,.lp-transp{padding:48px 0}}
+
+/* =====================================================================
+   ÁREA RESTRITA: visual clean (lilás, branco e roxo), inspirado nos exemplos enviados.
+   Vale só quando a pessoa está logada e fora das páginas públicas.
+   ===================================================================== */
+body.restrito{
+  --bg:#eef3f8;--paper:#ffffff;--ink:#000f22;--muted:#6b7f95;--line:#e3eaf2;--soft:#e6f4fe;--band:#f4f7fb;
+  --dark:#000f22;--dark-ink:#ffffff;--gold:#3f6593;--gold-d:#1b3554;
+  --side:#3f6593;--side2:rgba(255,255,255,.16);--side-ink:#ffffff;--side-muted:#c0e6fd;--side-line:rgba(255,255,255,.18);
+  --good:#16a36a;--warn:#d98a0b;--bad:#e5484d;--s1:#3f6593;--s2:#80aad3;
+  --shadow:0 10px 30px -12px rgba(27,53,84,.22),0 2px 6px rgba(27,53,84,.05);
+  --f-display:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;--f-body:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:var(--bg);color:var(--ink);font-size:14px
+}
+body.restrito a{color:var(--gold-d)}
+body.restrito :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+body.restrito main{background:var(--bg)}
+body.restrito .wrap{max-width:1120px;gap:22px}
+
+/* menu lateral: pílula roxa flutuante */
+body.restrito .side{background:linear-gradient(180deg,#1b3554 0%,#000f22 100%);margin:18px 0 18px 18px;height:calc(100% - 36px);border-radius:26px;box-shadow:0 18px 40px -14px rgba(0,15,34,.55)!important;width:248px}
+body.restrito .logo{border-bottom:1px solid var(--side-line);padding:24px 18px 18px;position:relative}
+body.restrito .logo b{font-family:var(--f-display);font-weight:700;font-size:1.05rem;letter-spacing:.02em;text-transform:none;color:#fff}
+body.restrito .logo small{color:var(--side-muted)}
+body.restrito .mono::after{display:none}
+body.restrito .menu{padding:10px 12px;gap:3px}
+body.restrito .menu .grp-t{color:var(--side-muted);font-size:.66rem;letter-spacing:.12em;padding:12px 12px 4px}
+body.restrito .menu button{color:#eaf3fb;font-family:var(--f-body);font-size:.86rem;font-weight:500;border:0;border-radius:14px;padding:10px 12px;gap:12px}
+body.restrito .menu button svg{color:#fff;opacity:.85}
+body.restrito .menu button:hover{background:rgba(255,255,255,.12)}
+body.restrito .menu button[aria-current="page"]{background:#fff;color:#1b3554;font-style:normal;box-shadow:0 8px 18px -8px rgba(0,15,34,.45)}
+body.restrito .menu button[aria-current="page"] svg{color:#1b3554;opacity:1}
+body.restrito .menu .open{color:#fff;background:rgba(255,255,255,.1)}
+body.restrito .subm{padding-left:14px;border-left:2px solid rgba(255,255,255,.22);margin:2px 0 6px 22px}
+body.restrito .subm button{color:var(--side-muted);font-size:.8rem;padding:7px 10px}
+body.restrito .menu .count{background:#fff;color:#1b3554;font-weight:600}
+body.restrito .menu button[aria-current="page"] .count{background:#3f6593;color:#fff}
+body.restrito .conta{border-top:1px solid var(--side-line);padding:14px 16px 18px}
+body.restrito .conta .who b{color:#fff}
+body.restrito .conta small,body.restrito .conta .tip,body.restrito .legal-mini button{color:var(--side-muted)}
+body.restrito .conta .av{background:#fff;color:#1b3554}
+body.restrito .conta .btn.ghost{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);color:#fff;box-shadow:none}
+body.restrito .conta .btn.ghost:hover{background:rgba(255,255,255,.24)}
+.mini-t{display:none}
+@media (min-width:900px){
+  body.restrito .mini-t{display:grid;place-items:center;position:absolute;top:14px;right:12px;width:28px;height:28px;border-radius:50%;border:0;background:#fff;color:#1b3554;box-shadow:0 4px 10px rgba(0,15,34,.3)}
+  body.restrito .mini-t svg{width:14px;height:14px;transition:transform .2s}
+  body.restrito.menu-mini .side{width:84px}
+  body.restrito.menu-mini .mini-t{position:static;margin:0 auto 6px}
+  body.restrito.menu-mini .mini-t svg{transform:rotate(180deg)}
+  body.restrito.menu-mini .logo{padding:16px 8px 12px}
+  body.restrito.menu-mini .logo b,body.restrito.menu-mini .logo small,body.restrito.menu-mini .menu .grp-t,body.restrito.menu-mini .subm,
+  body.restrito.menu-mini .menu button > span,body.restrito.menu-mini .conta .who div,body.restrito.menu-mini .conta .tip,body.restrito.menu-mini .legal-mini,
+  body.restrito.menu-mini .conta .btn{display:none}
+  body.restrito.menu-mini .menu button{justify-content:center;padding:11px 0}
+  body.restrito.menu-mini .menu .count{display:inline-block;position:absolute;margin:-22px 0 0 26px;font-size:.6rem;padding:0 5px}
+  body.restrito.menu-mini .conta{align-items:center}
+}
+
+/* topo do celular: branco e limpo */
+@media (max-width:899px){
+  body.restrito .side{margin:0;height:100%;border-radius:0 26px 26px 0;width:min(84vw,300px)}
+  body.restrito .topbar{background:#fff;color:var(--ink);box-shadow:0 1px 0 var(--line)!important}
+  body.restrito .topbar .burger{color:var(--ink)}
+  body.restrito .topbar .tp-txt span,body.restrito .topbar span{color:var(--ink);font-family:var(--f-display);font-weight:600;font-size:1rem;text-align:center}
+  body.restrito .topbar .mono .logo-img{filter:none}
+  body.restrito main{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+  body.restrito .wrap{gap:18px}
+}
+
+/* títulos */
+body.restrito .ttl .h{border:0;padding:0}
+body.restrito .ttl em{color:var(--muted);text-transform:none;letter-spacing:0;font-size:.82rem;font-weight:500}
+body.restrito .ttl h2{font-family:var(--f-display);font-weight:700;font-size:1.95rem;color:var(--ink);letter-spacing:-.01em}
+body.restrito .ttl h2::after{display:none}
+body.restrito .crumb{font-size:.78rem;margin-bottom:-12px}
+body.restrito .crumb button{color:var(--muted);text-decoration:none}
+body.restrito .crumb button:hover{color:var(--gold-d)}
+body.restrito .crumb span{color:var(--ink);font-weight:500}
+body.restrito h3.sub,body.restrito .sec-h{font-family:var(--f-display);font-weight:600;color:var(--ink);font-size:1.15rem}
+body.restrito .sec-h svg{color:var(--gold)}
+body.restrito .sec-h small{color:var(--muted)}
+
+/* cartões */
+body.restrito :is(.stat,.card,.site,.empty,.comeco,.chk-item,.scroll-org,.tab-scroll,.legal,.list,.pchip,.tilecard,.gal-it,.tc,.banner,.atalho){border-radius:22px;border:0;box-shadow:var(--shadow);background:var(--paper)}
+body.restrito .stat{padding:20px 22px}
+body.restrito .stat b{font-family:var(--f-display);font-weight:700;color:var(--ink);letter-spacing:-.01em}
+body.restrito .stat span,body.restrito .stat small{color:var(--muted)}
+body.restrito .stat.main{background:linear-gradient(135deg,#5b86b6,#3f6593);color:#fff;box-shadow:0 16px 30px -14px rgba(27,53,84,.7)}
+body.restrito .stat.main span,body.restrito .stat.main small{color:#c0e6fd!important}
+body.restrito .stat.main b{color:#fff}
+body.restrito .stat .ic{background:var(--soft);color:var(--gold);border-radius:12px}
+body.restrito .stat.main .ic{background:rgba(255,255,255,.2);color:#fff}
+body.restrito .stat.t-good,body.restrito .stat.ok,body.restrito .stat.t-bad{border-top:0}
+body.restrito .stat b.out{color:var(--bad)} body.restrito .stat b.in{color:var(--good)} body.restrito .stat b.wn{color:var(--warn)}
+body.restrito .stat.alerta{background:#fff1f1;box-shadow:var(--shadow),inset 0 0 0 1px #ffd7d8}
+body.restrito .stat.alerta .ic{background:#ffe1e2;color:var(--bad)}
+body.restrito .stat.atencao{background:#fff8eb;box-shadow:var(--shadow),inset 0 0 0 1px #ffe6b8}
+body.restrito .stat.atencao .ic{background:#ffefcf;color:var(--warn)}
+body.restrito .stat.link:hover{box-shadow:0 18px 36px -14px rgba(27,53,84,.35)}
+body.restrito .comeco{border:1.5px dashed #80aad3;box-shadow:none;background:#f7fbfe}
+body.restrito .comeco .ic{background:var(--soft);color:var(--gold)}
+body.restrito .card{padding:22px}
+body.restrito .list{overflow:hidden;padding:6px 0}
+body.restrito .item{border-top:1px solid var(--line);padding:14px 20px}
+body.restrito .item:first-child{border-top:0}
+body.restrito .item.tap:hover{background:#f4f9fe}
+body.restrito .av,body.restrito .item .av{background:var(--soft);color:var(--gold-d);font-weight:600;border-radius:14px}
+body.restrito .site{overflow:hidden}
+body.restrito .site header .ico,body.restrito .ico.cod{background:var(--soft);color:var(--gold-d);border-radius:12px;border:0}
+body.restrito .site footer{background:#f6f9fc;border-top:1px solid var(--line)}
+body.restrito .tilecard{border-top:0;padding:20px}
+body.restrito .tilecard:hover{box-shadow:0 18px 36px -14px rgba(27,53,84,.35)}
+body.restrito .tilecard svg{color:var(--gold)}
+body.restrito .chip{font-style:normal;font-weight:500;font-size:.7rem;border:0;padding:3px 10px;background:var(--soft);color:var(--gold-d)}
+body.restrito .chip.ok{background:#e4f7ee;color:#0f8a57}
+body.restrito .chip.cargo{background:#e6f4fe;color:#1b3554}
+body.restrito .chip.info{background:#f0f1f7;color:#5b6b7e}
+body.restrito .pchip{border-radius:99px}
+body.restrito .banner{background:#fff8eb;color:#7a4c00;box-shadow:inset 0 0 0 1px #ffe6b8}
+body.restrito .atalho{border-radius:14px;padding:10px 16px 10px 12px;font-weight:500;font-size:.85rem}
+body.restrito .atalho svg{color:var(--gold)}
+body.restrito .scroll-org{background:#fff}
+body.restrito .tabela th{background:#f4f7fb;color:var(--muted);font-weight:600}
+body.restrito .tabela td,body.restrito .tabela th{border-color:var(--line)}
+
+/* botões e campos */
+body.restrito .btn{background:var(--gold);border:0;color:#fff;border-radius:14px;font-family:var(--f-body);font-weight:600;font-size:.86rem;padding:11px 20px;letter-spacing:0;box-shadow:0 10px 20px -10px rgba(63,101,147,.8)}
+body.restrito .btn:hover{background:#1b3554}
+body.restrito .btn:active{transform:translateY(1px)}
+body.restrito .btn.ghost,body.restrito .btn.claro{background:#fff;color:var(--gold-d);box-shadow:inset 0 0 0 1.5px #c0e6fd}
+body.restrito .btn.ghost:hover{background:#eef7fe}
+body.restrito .btn.danger{background:var(--bad);color:#fff;box-shadow:0 10px 20px -10px rgba(229,72,77,.8)}
+body.restrito .btn.sm{padding:8px 14px;font-size:.8rem;border-radius:12px}
+body.restrito .lnk{color:var(--gold-d);font-weight:500}
+body.restrito .filters{gap:8px}
+body.restrito .filters button{border:0;border-radius:99px;background:#fff;color:var(--muted);font-weight:500;padding:7px 15px;box-shadow:0 2px 6px rgba(27,53,84,.06);font-style:normal}
+body.restrito .filters button[aria-pressed="true"]{background:var(--gold);color:#fff;box-shadow:0 8px 16px -8px rgba(63,101,147,.8)}
+body.restrito :is(input.search,.pick input,.pick select,.filtrobar input,.filtrobar select){border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);box-shadow:none}
+
+/* janelas de cadastro */
+body.restrito .scrim{background:rgba(0,15,34,.35);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+body.restrito .sheet{border-radius:24px;background:#fff;color:var(--ink);box-shadow:0 30px 60px -20px rgba(0,15,34,.45)}
+body.restrito .sheet .sh-t,body.restrito .sheet h3,body.restrito .sheet h2{font-family:var(--f-display);font-weight:700;color:var(--ink)}
+body.restrito .sheet label{color:var(--muted);font-weight:500;font-size:.8rem}
+body.restrito .sheet :is(input:not([type=checkbox]),select,textarea){border:1px solid var(--line);border-radius:14px;background:#f5f8fb;color:var(--ink);padding:11px 14px}
+body.restrito .sheet :is(input,select,textarea):focus{border-color:#80aad3;background:#fff;outline:3px solid #e6f4fe}
+body.restrito .chk input{accent-color:var(--gold)}
+@media (max-width:899px){body.restrito .sheet{border-radius:26px 26px 0 0}body.restrito .sheet::before{content:"";display:block;width:42px;height:5px;border-radius:9px;background:#c0e6fd;margin:-6px auto 12px}}
+body.restrito .toast{background:#000f22;color:#fff;border-radius:14px}
+
+/* ajustes finos */
+body.restrito .side .logo-img{filter:brightness(0) invert(1)}
+@media (max-width:899px){
+  body.restrito .ttl h2{font-size:1.55rem}
+  body.restrito .stat{padding:16px}
+  body.restrito .stat b{font-size:1.35rem;overflow-wrap:anywhere;white-space:normal;text-overflow:clip}
+  body.restrito .stat.main b{font-size:2rem}
+  body.restrito .din-duo .stat b,body.restrito .stats .stat b{text-overflow:clip}
+  body.restrito .atalhos{gap:8px}
+  body.restrito .atalho{font-size:.78rem;padding:8px 12px 8px 10px}
+  body.restrito main{padding-top:22px}
+  body.restrito .subtabs{margin-top:-22px}
+  body.restrito .wrap > .subtabs + *{margin-top:2px}
+}
+/* abas dos setores no celular (como "Activity / Learning plan / Progress") */
+.subtabs{display:none}
+@media (max-width:899px){
+  body.restrito .subtabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:-10px -16px 0;padding:0 16px;background:#fff;box-shadow:0 1px 0 var(--line)}
+  body.restrito .subtabs::-webkit-scrollbar{display:none}
+  body.restrito .subtabs button{flex:none;border:0;background:none;padding:12px 10px 11px;font-size:.8rem;font-weight:500;color:var(--muted);border-bottom:2.5px solid transparent;white-space:nowrap}
+  body.restrito .subtabs button[aria-current="page"]{color:var(--gold-d);border-bottom-color:var(--gold);font-weight:600}
+  body.restrito .crumb{display:none}
+}
+
+/* barra de navegação do celular, com o Painel em destaque no centro */
+@media (max-width:899px){
+  body.restrito #tabbar{display:flex!important;position:fixed;left:0;right:0;bottom:0;z-index:35;height:calc(66px + env(safe-area-inset-bottom,0px));padding:0 8px env(safe-area-inset-bottom,0px);background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -8px 24px -10px rgba(27,53,84,.25);align-items:stretch;justify-content:space-around;transition:transform .25s}
+  body.restrito #tabbar button{flex:1;min-width:0;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#8fa3b8;font-size:.62rem;font-weight:500;padding:6px 2px}
+  body.restrito #tabbar .tb-ic{display:grid;place-items:center;width:26px;height:26px}
+  body.restrito #tabbar .tb-ic svg{width:22px;height:22px}
+  body.restrito #tabbar .tb-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  body.restrito #tabbar button[aria-current="page"]{color:var(--gold-d)}
+  body.restrito #tabbar button.centro .tb-ic{width:58px;height:58px;border-radius:50%;margin-top:-30px;background:linear-gradient(135deg,#5b86b6,#3f6593);color:#fff;box-shadow:0 0 0 6px #fff,0 12px 24px -6px rgba(27,53,84,.7)}
+  body.restrito #tabbar button.centro .tb-ic svg{width:24px;height:24px}
+  body.restrito #tabbar button.centro{color:var(--gold-d)}
+  body.menu-aberto #tabbar,body:has(#layer .scrim) #tabbar{transform:translateY(120%)}
+  body.restrito #cookies{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  body.restrito .toast{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+}
+
+/* ---------- Meu perfil e foto da pessoa ---------- */
+.foto-av{border-radius:50%;object-fit:cover;display:block}
+body.restrito .conta .av{overflow:hidden;padding:0}
+body.restrito .conta .av img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+@media (max-width:899px){
+  body.restrito #tabbar button.centro .tb-ic{overflow:hidden;background:linear-gradient(135deg,#5b86b6,#3f6593);box-shadow:0 0 0 4px #fff,0 0 0 7px #3f6593,0 14px 24px -6px rgba(27,53,84,.7)}
+  body.restrito #tabbar button.centro .tb-ic img{width:100%;height:100%;object-fit:cover}
+  body.restrito #tabbar button.centro .tb-ic .ini{color:#fff;font-weight:700;font-size:1.15rem;letter-spacing:.02em}
+}
+.perfil-top{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.perfil-foto{position:relative;width:104px;height:104px;flex:none}
+.perfil-foto .foto-av,.perfil-foto .ini-g{width:104px;height:104px;border-radius:50%}
+.perfil-foto .ini-g{display:grid;place-items:center;background:linear-gradient(135deg,#5b86b6,#3f6593);color:#fff;font-size:2.1rem;font-weight:700}
+.perfil-foto .cam{position:absolute;right:-2px;bottom:-2px;width:36px;height:36px;border-radius:50%;border:3px solid #fff;background:#000f22;color:#fff;display:grid;place-items:center}
+.perfil-foto .cam svg{width:16px;height:16px}
+.perfil-top b.nm{display:block;font-size:1.35rem;font-weight:700;line-height:1.2}
+.perfil-top .em{color:var(--muted);font-size:.86rem;overflow-wrap:anywhere}
+.perfil-top .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.acesso-l{display:flex;flex-wrap:wrap;gap:8px}
+.acesso-l span{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:var(--soft);color:var(--gold-d);font-weight:500;font-size:.82rem}
+.acesso-l svg{width:16px;height:16px}
+.acoes-l{display:flex;flex-direction:column}
+.acoes-l button{display:flex;align-items:center;gap:14px;border:0;background:none;text-align:left;padding:14px 4px;border-top:1px solid var(--line);font-size:.92rem;color:var(--ink)}
+.acoes-l button:first-child{border-top:0}
+.acoes-l button svg{width:20px;height:20px;color:var(--gold)}
+.acoes-l button i{margin-left:auto;color:var(--muted);font-style:normal}
+.acoes-l button.sai,.acoes-l button.sai svg{color:var(--bad)}
 </style></head><body>
 
 <div class="shell" id="shell">
   <aside class="side" id="side" aria-label="Menu">
-    <div class="logo"><div class="mono" id="mono"></div><b id="nome"></b><small id="sub"></small></div>
+    <div class="logo"><button class="mini-t" onclick="alternarMenuMini()" aria-label="Recolher ou expandir o menu" title="Recolher ou expandir o menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><div class="mono" id="mono"></div><b id="nome"></b><small id="sub"></small></div>
     <nav class="menu" id="menu"></nav>
     <div class="conta" id="conta"></div>
   </aside>
@@ -990,12 +1208,17 @@ const IC = {
   setores:'<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="2.5" y="16" width="6" height="5" rx="1"/><rect x="15.5" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M5.5 16v-4h13v4"/>',
   livro:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>',
   foto:'<rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5-5-9 8"/>',
+  perfil:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>',
+  camera:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
+  sair:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>',
+  chave:'<circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L21 2m-4 4l3 3m-6-1l2 2"/>',
+  lapis:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
   cadeado:'<rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
   relogio:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   local:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
   clipe:'<path d="M20 11.5l-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.6 17.3a1.7 1.7 0 0 1-2.4-2.4L15 7"/>'
 };
-const NOMES = { inicio:'Início', contribuir:'Contribuir', historia:'Nossa história', transparencia:'Arrecadação e gastos', galeria:'Fotos dos ministérios', privacidade:'Política de Privacidade', termos:'Termos de Uso', 'meus-dados':'Seus direitos', painel:'Painel', ministerios:'Ministérios', acessos:'Acessos' };
+const NOMES = { perfil:'Meu perfil', inicio:'Início', contribuir:'Contribuir', historia:'Nossa história', transparencia:'Arrecadação e gastos', galeria:'Fotos dos ministérios', privacidade:'Política de Privacidade', termos:'Termos de Uso', 'meus-dados':'Seus direitos', painel:'Painel', ministerios:'Ministérios', acessos:'Acessos' };
 
 function traduz(m){
   m = String(m||'');
@@ -1154,7 +1377,7 @@ function bancoDemo(){
       case 'bens': case 'obrigacoes': return tem('tesouraria');
       case 'centros': return acao==='select' ? equipe() : (tem('tesouraria') || tem('setores'));
       case 'documentos': return tem('secretaria');
-      case 'perfis': if (acao==='select') return !!u && (u.geral || row.id===u.id); if (acao==='update') return !!u && u.geral; return false;
+      case 'perfis': if (acao==='select') return !!u && (u.geral || row.id===u.id); if (acao==='update') return !!u && (u.geral || row.id===u.id); return false;
     }
     return false;
   };
@@ -1193,6 +1416,7 @@ function bancoDemo(){
     },
     async alterar(t, id, patch){
       const r = (S[t]||[]).find(x => x.id === id); if (!r || !pode(t,'update',r)) negar();
+      if (t === 'perfis'){ patch = { ...patch }; delete patch.id; delete patch.email; if (!(eu() && eu().geral)){ delete patch.geral; delete patch.setores; delete patch.cargo; } }
       Object.assign(r, patch); aud('alterou', t, id); salvar(); return espera();
     },
     async excluir(t, id){
@@ -1238,7 +1462,7 @@ const setoresVisiveis = () => Object.keys(SITES).filter(tem);
 function rotasPermitidas(){
   const r = ['inicio','contribuir','historia','transparencia','privacidade','termos','meus-dados'];
   if (!EU) return r;
-  r.push('painel');
+  r.push('painel', 'perfil');
   setoresVisiveis().forEach(s => { r.push(s); SITES[s].subs.forEach(x => r.push(s + '-' + x.k)); });
   if (tem('membros')) r.push('ministerios', 'galeria');
   if (EU.geral) r.push('acessos');
@@ -1707,7 +1931,8 @@ function animarPainel(){
 }
 
 V.painel = () => {
-  let h = ttl(EU.cargo || 'Área restrita', `Olá, ${esc(primeiro(EU.nome) || 'bem-vindo')}`);
+  const hr = new Date().getHours(), sauda = hr < 12 ? 'Bom dia' : (hr < 18 ? 'Boa tarde' : 'Boa noite');
+  let h = ttl(EU.cargo || 'Área restrita', `${sauda}, ${esc(primeiro(EU.nome) || 'bem-vindo')}!`);
   const vis = setoresVisiveis();
   if (!vis.length) return h + `<div class="banner">Sua conta foi criada. Peça ao administrador para liberar os setores que você vai usar. Depois, saia e entre de novo.</div>`;
   h += painelDados();
@@ -2849,10 +3074,12 @@ function render(){
   document.body.classList.toggle('restrito', !!EU && !publico);
   $('#shell').classList.toggle('restrito', !!EU);
 
-  const item = (rota, nome, ic, n, cls='') => `<button class="${cls}" ${rota===tab ? 'aria-current="page"' : ''} onclick="go('${rota}')">${ic ? SVG(IC[ic]) : ''}<span>${nome}</span>${n ? `<span class="count">${n}</span>` : ''}</button>`;
-  let menu = `<div class="grp-t">Igreja</div>${item('inicio','Início','inicio')}<button onclick="document.body.classList.remove('menu-aberto');irSecao('lp-historia')">${SVG(IC.livro)}<span>Nossa história</span></button><button onclick="document.body.classList.remove('menu-aberto');irSecao('lp-transparencia')">${SVG(IC.tesouraria)}<span>Arrecadação e gastos</span></button>${item('contribuir','Contribuir','contribuir')}`;
+  const item = (rota, nome, ic, n, cls='') => `<button class="${cls}" title="${esc(nome)}" ${rota===tab ? 'aria-current="page"' : ''} onclick="go('${rota}')">${ic ? SVG(IC[ic]) : ''}<span>${nome}</span>${n ? `<span class="count">${n}</span>` : ''}</button>`;
+  const igreja = `<div class="grp-t">${EU ? 'Site da igreja' : 'Igreja'}</div>${item('inicio','Início','inicio')}<button onclick="document.body.classList.remove('menu-aberto');irSecao('lp-historia')">${SVG(IC.livro)}<span>Nossa história</span></button><button onclick="document.body.classList.remove('menu-aberto');irSecao('lp-transparencia')">${SVG(IC.tesouraria)}<span>Arrecadação e gastos</span></button>${item('contribuir','Contribuir','contribuir')}`;
+  let menu = '';
   if (EU){
-    menu += `<div class="grp-t">${SVG(IC.cadeado).replace('<svg','<svg width="12" height="12"')} Área restrita</div>${item('painel','Painel','painel')}`;
+    /* só aparece o que esta pessoa pode acessar (as regras do banco garantem o mesmo) */
+    menu += `<div class="grp-t">${SVG(IC.cadeado).replace('<svg','<svg width="12" height="12"')} Área restrita</div>${item('painel','Painel','painel')}${item('perfil','Meu perfil','perfil')}`;
     setoresVisiveis().forEach(s => {
       const aberto = sec === s;
       menu += item(s, SITES[s].nome, SITES[s].ic, aberto ? 0 : pendSetor(s), aberto && !sub ? '' : (aberto ? 'open' : ''));
@@ -2860,12 +3087,14 @@ function render(){
       if (s === 'membros') menu += item('ministerios','Ministérios','ministerios') + item('galeria','Fotos dos ministérios','foto');
     });
     if (EU.geral) menu += item('acessos','Acessos','acessos');
-  }
+    menu += publico ? '' : igreja;
+    if (publico) menu = igreja + menu;
+  } else menu = igreja;
   $('#menu').innerHTML = menu;
 
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !navigator.standalone;
   $('#conta').innerHTML = (EU
-      ? `<div class="who"><div class="av">${ini(EU.nome || EU.email)}</div><div><b>${esc(EU.nome || EU.email)}</b><small>${esc(EU.cargo || (EU.geral ? 'Administrador' : 'Equipe'))}</small></div></div><button class="btn ghost full" onclick="sair()">Sair</button>`
+      ? `<div class="who" role="button" tabindex="0" style="cursor:pointer" onclick="go('perfil')" title="Meu perfil"><div class="av">${EU.foto ? `<img src="${esc(EU.foto)}" alt="">` : ini(EU.nome || EU.email)}</div><div><b>${esc(EU.nome || EU.email)}</b><small>${esc(EU.cargo || (EU.geral ? 'Administrador' : 'Equipe'))}</small></div></div><button class="btn ghost full" onclick="sair()">Sair</button>`
       : `<button class="btn ghost full" onclick="entrar()">${SVG(IC.cadeado).replace('<svg','<svg width="15" height="15" style="vertical-align:-2px;margin-right:6px"')}Área restrita</button>`)
     + (instalar ? `<button class="btn full" onclick="instalarApp()">Instalar app</button>` : '')
     + (ios && !instalar ? `<div class="tip">No iPhone: toque em Compartilhar e depois em "Adicionar à Tela de Início".</div>` : '')
@@ -2873,10 +3102,11 @@ function render(){
     + fxSeletor() + `<div class="legal-mini"><button onclick="go('privacidade')">Privacidade</button><button onclick="go('termos')">Termos</button><button onclick="prefCookies()">Cookies</button></div>`;
 
   let html, titulo;
-  if (SITES[sec]){ titulo = sub ? SITES[sec].subs.find(x => x.k===sub).n : SITES[sec].nome; html = sub ? V[tab]() : V.setor(sec); }
+  if (SITES[sec]){ titulo = sub ? SITES[sec].subs.find(x => x.k===sub).n : SITES[sec].nome; html = abasSetor(sec, sub) + (sub ? V[tab]() : V.setor(sec)); }
   else { titulo = NOMES[tab]; html = V[tab](); }
   $('#tituloTopo').textContent = titulo;
   $('#main').innerHTML = publico ? html : `<div class="wrap">${html}</div>`;
+  { const at = document.querySelector('#main .subtabs [aria-current="page"]'); if (at) at.scrollIntoView({ inline:'center', block:'nearest' }); }
   if (tab === 'membros-cadastro') listaMembros();
   if (tab === 'setores-hierarquia') centralizarOrg();
   if (['tesouraria-fluxo','painel','transparencia','tesouraria-transparencia','inicio'].includes(tab)) ligarTooltip();
@@ -2903,7 +3133,7 @@ let externosCarregados = false;
 function carregarExternos(){
   if (externosCarregados) return; externosCarregados = true;
   const l = document.createElement('link'); l.rel = 'stylesheet'; l.referrerPolicy = 'no-referrer';
-  l.href = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap';
+  l.href = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Montserrat:wght@400;500;600&family=Poppins:wght@400;500;600;700&display=swap';
   document.head.append(l);
   const g = document.createElement('script'); g.src = 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js'; g.referrerPolicy = 'no-referrer'; g.async = true;
   g.onload = () => { try { animarTela(true); } catch(e){} };
@@ -2956,7 +3186,7 @@ V.privacidade = () => { const ig = cfgv('nomeIgreja', 'nome da igreja'); return 
 <li><b>Quem avisa uma doação de alimentos:</b> nome e o que será doado.</li>
 <li><b>Famílias atendidas pela ajuda social:</b> responsável, telefone, bairro, número de pessoas na casa e observações do atendimento.</li>
 <li><b>Contribuições:</b> valor, data e categoria do lançamento.</li>
-<li><b>Equipe com acesso à área restrita:</b> nome, e-mail, setores liberados e o registro das ações feitas no sistema.</li>
+<li><b>Equipe com acesso à área restrita:</b> nome, e-mail, foto de perfil (opcional, vista só pela equipe), setores liberados e o registro das ações feitas no sistema.</li>
 </ul>
 <h2>3. Para que usamos e em que base legal</h2>
 <div class="tab-scroll"><table class="tabela"><thead><tr><th>Finalidade</th><th>Base legal</th></tr></thead><tbody>
@@ -2991,6 +3221,7 @@ V.privacidade = () => { const ig = cfgv('nomeIgreja', 'nome da igreja'); return 
 <p>Não usamos cookies de publicidade, de análise de audiência nem de rastreamento. O site guarda no navegador:</p>
 <div class="tab-scroll"><table class="tabela"><thead><tr><th>Item</th><th>Para quê</th><th>Tipo</th></tr></thead><tbody>
 <tr><td>igreja-consent-v1</td><td>Guardar a sua escolha sobre privacidade</td><td>Necessário</td></tr>
+<tr><td>igreja-menu-mini</td><td>Lembrar se você prefere o menu da área restrita recolhido</td><td>Necessário</td></tr>
 <tr><td>igreja-fx-v1</td><td>Guardar a intensidade dos efeitos visuais que você escolheu no celular</td><td>Necessário</td></tr>
 <tr><td>Dados do app e sessão (armazenamento local do navegador)</td><td>Manter você conectado e funcionar no modo demonstração. Com o banco seguro ligado, guarda apenas o código da sessão</td><td>Necessário</td></tr>
 <tr><td>Google Fonts (fonts.googleapis.com e fonts.gstatic.com)</td><td>Fontes de letra do site. Não grava cookie, mas recebe o seu endereço IP</td><td>Terceiros, só com a sua permissão</td></tr>
@@ -3251,12 +3482,15 @@ function montarTabBar(){
       EU ? ['painel', 'Painel', 'painel', "go('painel')"] : ['entrar', 'Entrar', 'cadeado', 'entrar()']];
     atual = tab === 'inicio' ? 'inicio' : (tab === 'contribuir' ? 'contribuir' : '');
   } else {
-    const pref = ['tesouraria', 'membros', 'social', 'secretaria', 'setores', 'compras', 'lgpd'].filter(k => SITES[k] && tem(k)).slice(0, 3);
-    itens = [['painel', 'Painel', 'painel', "go('painel')"], ...pref.map(k => [k, SITES[k].nome, SITES[k].ic, `go('${k}')`]), ['menu', 'Menu', 'menu', "document.body.classList.add('menu-aberto')"]];
-    atual = tab === 'painel' ? 'painel' : tab.split('-')[0];
+    const pref = ['tesouraria', 'membros', 'social', 'secretaria', 'setores', 'compras', 'lgpd'].filter(k => SITES[k] && tem(k)).slice(0, 3).map(k => [k, SITES[k].nome, SITES[k].ic, `go('${k}')`]);
+    const painel = ['painel', 'Painel', 'painel', "go('painel')"], menu = ['menu', 'Menu', 'menu', "document.body.classList.add('menu-aberto')"], perfil = ['perfil', 'Meu perfil', 'perfil', "go('perfil')"];
+    const esq = [painel, ...pref.slice(0, 1)], dir = [...pref.slice(1, 2), menu];
+    if (esq.length > dir.length) dir.unshift(['inicio', 'Site', 'inicio', "go('inicio')"]);
+    itens = [...esq, perfil, ...dir];
+    atual = ['painel', 'perfil'].includes(tab) ? tab : tab.split('-')[0];
   }
-  const chave = itens.map(i => i[0]).join('|');
-  if (bar.dataset.k !== chave){ bar.dataset.k = chave; bar.innerHTML = itens.map(([k, r, ic, js]) => `<button data-k="${k}" onclick="${js}"><span class="tb-ic">${ic === 'menu' ? ICO('menu') : SVG(IC[ic] || IC.painel)}</span><span class="tb-t">${esc(r)}</span></button>`).join(''); }
+  const chave = itens.map(i => i[0]).join('|') + '|' + (EU ? (EU.foto ? EU.foto.length : 0) + (EU.nome || '') : '');
+  if (bar.dataset.k !== chave){ bar.dataset.k = chave; bar.innerHTML = itens.map(([k, r, ic, js]) => `<button data-k="${k}" class="${k === 'perfil' ? 'centro' : ''}" onclick="${js}" ${k === 'perfil' ? 'aria-label="Meu perfil"' : ''}><span class="tb-ic">${k === 'perfil' ? (EU.foto ? `<img src="${esc(EU.foto)}" alt="">` : `<span class="ini">${esc(ini(EU.nome || EU.email))}</span>`) : (ic === 'menu' ? ICO('menu') : SVG(IC[ic] || IC.painel))}</span><span class="tb-t">${esc(r)}</span></button>`).join(''); }
   bar.querySelectorAll('button').forEach(b => { if (b.dataset.k === atual) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
 }
 const FX_KEY = 'igreja-fx-v1';
@@ -3471,6 +3705,65 @@ function formNotaTransp(){ const c = conteudoDe('transparencia');
   folha({ titulo:'Observação da prestação de contas', ok:'Salvar', campos:[{ id:'nota', label:'Aparece abaixo dos números no site', type:'textarea', value:c.nota || '', req:false, ph:'Ex.: Em março houve a reforma do telhado.' }],
     salvar: async v => { await salvarConteudo('transparencia', { ...c, nota:v.nota }); transpCache = {}; await atualizar(); toast('Observação salva'); } }); }
 
+
+/* ---------- área restrita: abas do setor (celular) e menu recolhível (computador) ---------- */
+function abasSetor(sec, sub){
+  const S = SITES[sec]; if (!S) return '';
+  const b = (rota, nome, atual) => `<button ${atual ? 'aria-current="page"' : ''} onclick="go('${rota}')">${esc(nome)}</button>`;
+  return `<nav class="subtabs" aria-label="Partes de ${esc(S.nome)}">${b(sec, 'Visão geral', !sub)}${S.subs.map(x => b(sec + '-' + x.k, x.n, sub === x.k)).join('')}</nav>`;
+}
+const MINI_KEY = 'igreja-menu-mini';
+function aplicarMenuMini(){ let v = false; try { v = localStorage.getItem(MINI_KEY) === '1'; } catch(e){} document.body.classList.toggle('menu-mini', v); }
+function alternarMenuMini(){ const v = !document.body.classList.contains('menu-mini'); document.body.classList.toggle('menu-mini', v); try { localStorage.setItem(MINI_KEY, v ? '1' : '0'); } catch(e){} }
+
+
+/* ---------- Meu perfil: foto, nome, acessos e senha ---------- */
+function fotoPerfil(file){
+  return new Promise((res, rej) => {
+    const i = new Image(), u = URL.createObjectURL(file);
+    i.onload = () => { const L = 320, c = document.createElement('canvas'); c.width = L; c.height = L;
+      const x = c.getContext('2d'), k = Math.max(L / i.width, L / i.height), w = i.width * k, h = i.height * k;
+      x.drawImage(i, (L - w) / 2, (L - h) / 2, w, h); URL.revokeObjectURL(u); res(c.toDataURL('image/jpeg', 0.8)); };
+    i.onerror = () => { URL.revokeObjectURL(u); rej(new Error('Não consegui abrir essa imagem. Use uma foto JPG ou PNG.')); };
+    i.src = u;
+  });
+}
+V.perfil = () => {
+  const vis = setoresVisiveis(), acessos = EU.geral ? [['painel', 'Acesso total (administrador)']] : vis.map(k => [SITES[k].ic, SITES[k].nome]);
+  if (!EU.geral && tem('membros')) acessos.push(['ministerios', 'Ministérios e fotos']);
+  const linha = (ic, txt, js, cls = '') => `<button class="${cls}" onclick="${js}">${SVG(IC[ic])}<span>${txt}</span><i>›</i></button>`;
+  return `${ttl('Área restrita', 'Meu perfil')}
+    <div class="card"><div class="perfil-top">
+      <div class="perfil-foto">${EU.foto ? `<img class="foto-av" src="${esc(EU.foto)}" alt="Sua foto">` : `<span class="ini-g">${esc(ini(EU.nome || EU.email))}</span>`}
+        <button class="cam" onclick="formMinhaFoto()" aria-label="${EU.foto ? 'Trocar foto' : 'Adicionar foto'}">${SVG(IC.camera)}</button></div>
+      <div style="min-width:0;flex:1"><b class="nm">${esc(EU.nome || 'Sem nome')}</b><div class="em">${esc(EU.email || '')}</div>
+        <div class="chips">${EU.cargo ? `<span class="chip cargo">${esc(EU.cargo)}</span>` : ''}${EU.geral ? '<span class="chip">Administrador</span>' : ''}</div></div>
+    </div></div>
+    <div class="card"><h3 class="sub" style="margin:0">O que você pode acessar</h3>
+      ${acessos.length ? `<div class="acesso-l">${acessos.map(([ic, n]) => `<span>${SVG(IC[ic] || IC.painel)}${esc(n)}</span>`).join('')}</div>` : '<p class="note" style="margin:0">Você ainda não tem setores liberados. Peça a um administrador para liberar o seu acesso.</p>'}
+      <p class="note" style="margin:0">Quem libera os setores é o administrador, na tela Acessos.</p></div>
+    <div class="card"><div class="acoes-l">
+      ${linha('lapis', 'Editar meu nome', 'formMeuNome()')}
+      ${linha('camera', EU.foto ? 'Trocar minha foto' : 'Adicionar minha foto', 'formMinhaFoto()')}
+      ${EU.foto ? linha('foto', 'Remover minha foto', 'removerMinhaFoto()') : ''}
+      ${linha('chave', 'Trocar minha senha', 'formNovaSenha()')}
+      ${linha('sair', 'Sair da área restrita', 'sair()', 'sai')}
+    </div></div>
+    <p class="note">A sua foto aparece só para a equipe, dentro da área restrita.</p>`;
+};
+async function salvarMeuPerfil(patch){ await db.alterar('perfis', EU.id, patch); EU = await db.eu(); await atualizar(); }
+function formMeuNome(){
+  folha({ titulo:'Editar meu nome', ok:'Salvar', campos:[{ id:'nome', label:'Como você quer aparecer', value:EU.nome || '', auto:'name' }],
+    salvar: async v => { if (v.nome.length < 2) throw new Error('Escreva o seu nome.'); await salvarMeuPerfil({ nome:v.nome }); toast('Nome atualizado'); } });
+}
+function formMinhaFoto(){
+  folha({ titulo: EU.foto ? 'Trocar minha foto' : 'Adicionar minha foto', ok:'Salvar foto',
+    topo:'<p class="note">Use uma foto do rosto. Ela é recortada em formato redondo automaticamente.</p>',
+    campos:[{ id:'arq', label:'Foto', type:'file', accept:'image/*' }],
+    salvar: async v => { if (!v.arq) throw new Error('Escolha uma foto.'); await salvarMeuPerfil({ foto: await fotoPerfil(v.arq) }); toast('Foto salva'); } });
+}
+const removerMinhaFoto = () => { if (!confirm('Remover a sua foto?')) return; tenta(() => salvarMeuPerfil({ foto:null }), 'Foto removida'); };
+
 /* =============================================================
    Início
    ============================================================= */
@@ -3492,7 +3785,7 @@ function formNotaTransp(){ const c = conteudoDe('transparencia');
   await carregar(); render();
   db.aoRecuperar(() => formNovaSenha());
   { const c = lerConsent(); if (c && c.externos) carregarExternos(); if (!c) mostrarBanner(); }
-  aplicarFx(); criarBolhas(); iniciarInclinacao();
+  aplicarFx(); aplicarMenuMini(); criarBolhas(); iniciarInclinacao();
   { const pr = document.createElement('div'); pr.id = 'progresso'; document.body.append(pr); const m = $('#main');
     m.addEventListener('scroll', () => { const t = m.scrollHeight - m.clientHeight; pr.style.transform = 'scaleX(' + (t > 0 ? Math.min(1, m.scrollTop / t) : 0) + ')'; }, { passive:true }); }
 
