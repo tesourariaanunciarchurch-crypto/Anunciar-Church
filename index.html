@@ -1048,6 +1048,37 @@ body.restrito .conta .av img{width:100%;height:100%;object-fit:cover;border-radi
 .acoes-l button svg{width:20px;height:20px;color:var(--gold)}
 .acoes-l button i{margin-left:auto;color:var(--muted);font-style:normal}
 .acoes-l button.sai,.acoes-l button.sai svg{color:var(--bad)}
+
+/* =====================================================================
+   Barra flutuante no estilo do Instagram (só no celular)
+   ===================================================================== */
+@media (max-width:899px){
+  body #tabbar.ig{display:flex!important;position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));top:auto;height:64px;padding:6px;margin:0;z-index:35;
+    align-items:stretch;justify-content:space-between;gap:2px;border-radius:34px;border:1px solid rgba(255,255,255,.08);
+    background:rgba(16,20,26,.84);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);
+    box-shadow:0 14px 34px -10px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);transition:transform .3s cubic-bezier(.3,1.2,.5,1),opacity .2s}
+  body.restrito #tabbar.ig{background:rgba(0,15,34,.86)}
+  body.publico #tabbar.ig{background:rgba(20,30,27,.86)}
+  body #tabbar.ig button{flex:1;min-width:0;height:100%;border:0;border-radius:28px;background:none;padding:0;margin:0;display:grid;place-items:center;color:rgba(255,255,255,.78);transition:background .25s,color .2s}
+  body #tabbar.ig button:active{transform:scale(.94)}
+  body #tabbar.ig button[aria-current="page"]{background:rgba(255,255,255,.14);color:#fff}
+  body #tabbar.ig .tb-ic{width:28px;height:28px;margin:0;display:grid;place-items:center;background:none;box-shadow:none;border-radius:0;transform:none}
+  body #tabbar.ig .tb-ic svg{width:26px;height:26px;stroke-width:1.8}
+  body #tabbar.ig button[aria-current="page"] .tb-ic svg{stroke-width:2.2}
+  body #tabbar.ig .tb-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  body #tabbar.ig .eu{width:32px;height:32px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,#5b86b6,#1b3554);color:#fff;font-size:.78rem;font-weight:700;box-shadow:0 0 0 2px rgba(255,255,255,.18)}
+  body.publico #tabbar.ig .eu{background:linear-gradient(135deg,#b8955a,#1b2723)}
+  body #tabbar.ig .eu img{width:100%;height:100%;object-fit:cover}
+  body #tabbar.ig button[aria-current="page"] .eu{box-shadow:0 0 0 2px #fff}
+  body #tabbar.ig .ponto{position:absolute;margin:20px 0 0 22px;width:7px;height:7px;border-radius:50%;background:#ff3b5c;box-shadow:0 0 0 2px rgba(16,20,26,.9)}
+  body #tabbar.ig button{position:relative}
+  body.menu-aberto #tabbar.ig,body:has(#layer .scrim) #tabbar.ig,body:has(#layer .album) #tabbar.ig{transform:translateY(140%);opacity:0}
+  body.publico main{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+  body.restrito main{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+  body #cookies{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+  body .toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+  body.publico .lp-rodape{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+}
 </style></head><body>
 
 <div class="shell" id="shell">
@@ -3573,21 +3604,22 @@ const ondasMobile = () => `<div class="ondas" aria-hidden="true"><svg viewBox="0
 function montarTabBar(){
   let bar = $('#tabbar');
   if (!bar){ bar = document.createElement('nav'); bar.id = 'tabbar'; bar.setAttribute('aria-label', 'Navegação principal'); document.body.append(bar); }
+  bar.classList.add('ig');
   const publico = document.body.classList.contains('publico'); let itens, atual = '';
+  const eu = ['eu', EU ? 'Meu perfil' : 'Entrar', '', EU ? (publico ? "go('painel')" : "go('perfil')") : 'entrar()'];
   if (!EU || publico){
-    itens = [['inicio', 'Início', 'inicio', "go('inicio')"], ['min', 'Ministérios', 'ministerios', "irSecao('lp-ministerios')"], ['age', 'Agenda', 'relogio', "irSecao('lp-agenda')"], ['contribuir', 'Contribuir', 'contribuir', "go('contribuir')"],
-      EU ? ['painel', 'Painel', 'painel', "go('painel')"] : ['entrar', 'Entrar', 'cadeado', 'entrar()']];
+    itens = [['inicio', 'Início', 'inicio', "go('inicio')"], ['min', 'Ministérios', 'ministerios', "irSecao('lp-ministerios')"], ['age', 'Agenda', 'relogio', "irSecao('lp-agenda')"], ['contribuir', 'Contribuir', 'contribuir', "go('contribuir')"], eu];
     atual = tab === 'inicio' ? 'inicio' : (tab === 'contribuir' ? 'contribuir' : '');
   } else {
-    const pref = ['tesouraria', 'membros', 'social', 'secretaria', 'setores', 'compras', 'lgpd'].filter(k => SITES[k] && tem(k)).slice(0, 3).map(k => [k, SITES[k].nome, SITES[k].ic, `go('${k}')`]);
-    const painel = ['painel', 'Painel', 'painel', "go('painel')"], menu = ['menu', 'Menu', 'menu', "document.body.classList.add('menu-aberto')"], perfil = ['perfil', 'Meu perfil', 'perfil', "go('perfil')"];
-    const esq = [painel, ...pref.slice(0, 1)], dir = [...pref.slice(1, 2), menu];
-    if (esq.length > dir.length) dir.unshift(['inicio', 'Site', 'inicio', "go('inicio')"]);
-    itens = [...esq, perfil, ...dir];
-    atual = ['painel', 'perfil'].includes(tab) ? tab : tab.split('-')[0];
+    const pref = ['tesouraria', 'membros', 'social', 'secretaria', 'setores', 'compras', 'lgpd'].filter(k => SITES[k] && tem(k)).slice(0, 2).map(k => [k, SITES[k].nome, SITES[k].ic, `go('${k}')`]);
+    itens = [['painel', 'Painel', 'painel', "go('painel')"], ...pref, ['menu', 'Menu', 'menu', "document.body.classList.add('menu-aberto')"], eu];
+    atual = tab === 'painel' ? 'painel' : (tab === 'perfil' ? 'eu' : tab.split('-')[0]);
   }
-  const chave = itens.map(i => i[0]).join('|') + '|' + (EU ? (EU.foto ? EU.foto.length : 0) + (EU.nome || '') : '');
-  if (bar.dataset.k !== chave){ bar.dataset.k = chave; bar.innerHTML = itens.map(([k, r, ic, js]) => `<button data-k="${k}" class="${k === 'perfil' ? 'centro' : ''}" onclick="${js}" ${k === 'perfil' ? 'aria-label="Meu perfil"' : ''}><span class="tb-ic">${k === 'perfil' ? (EU.foto ? `<img src="${esc(EU.foto)}" alt="">` : `<span class="ini">${esc(ini(EU.nome || EU.email))}</span>`) : (ic === 'menu' ? ICO('menu') : SVG(IC[ic] || IC.painel))}</span><span class="tb-t">${esc(r)}</span></button>`).join(''); }
+  const avatar = () => EU ? `<span class="eu">${EU.foto ? `<img src="${esc(EU.foto)}" alt="">` : esc(ini(EU.nome || EU.email))}</span>` : SVG(IC.perfil);
+  const pend = EU && !publico ? setoresVisiveis().reduce((n, k) => n + (pendSetor(k) || 0), 0) : 0;
+  const chave = itens.map(i => i[0]).join('|') + '|' + (EU ? (EU.foto ? EU.foto.length : 0) + (EU.nome || '') : '') + '|' + pend;
+  if (bar.dataset.k !== chave){ bar.dataset.k = chave;
+    bar.innerHTML = itens.map(([k, r, ic, js]) => `<button data-k="${k}" onclick="${js}" aria-label="${esc(r)}" title="${esc(r)}"><span class="tb-ic">${k === 'eu' ? avatar() : (ic === 'menu' ? ICO('menu') : SVG(IC[ic] || IC.painel))}</span>${k === 'menu' && pend ? '<i class="ponto" aria-hidden="true"></i>' : ''}<span class="tb-t">${esc(r)}</span></button>`).join(''); }
   bar.querySelectorAll('button').forEach(b => { if (b.dataset.k === atual) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
 }
 const FX_KEY = 'igreja-fx-v1';
@@ -3834,7 +3866,7 @@ V.perfil = () => {
       <div class="perfil-foto">${EU.foto ? `<img class="foto-av" src="${esc(EU.foto)}" alt="Sua foto">` : `<span class="ini-g">${esc(ini(EU.nome || EU.email))}</span>`}
         <button class="cam" onclick="formMinhaFoto()" aria-label="${EU.foto ? 'Trocar foto' : 'Adicionar foto'}">${SVG(IC.camera)}</button></div>
       <div style="min-width:0;flex:1"><b class="nm">${esc(EU.nome || 'Sem nome')}</b><div class="em">${esc(EU.email || '')}</div>
-        <div class="chips">${EU.cargo ? `<span class="chip cargo">${esc(EU.cargo)}</span>` : ''}${EU.geral ? '<span class="chip">Administrador</span>' : ''}</div></div>
+        <div class="chips">${EU.cargo ? `<span class="chip cargo">${esc(EU.cargo)}</span>` : ''}${EU.geral && EU.cargo !== 'Administrador' ? '<span class="chip">Administrador</span>' : ''}</div></div>
     </div></div>
     <div class="card"><h3 class="sub" style="margin:0">O que você pode acessar</h3>
       ${acessos.length ? `<div class="acesso-l">${acessos.map(([ic, n]) => `<span>${SVG(IC[ic] || IC.painel)}${esc(n)}</span>`).join('')}</div>` : '<p class="note" style="margin:0">Você ainda não tem setores liberados. Peça a um administrador para liberar o seu acesso.</p>'}
