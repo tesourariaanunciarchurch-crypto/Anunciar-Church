@@ -1856,6 +1856,12 @@ V.inicio = () => {
 
     <section class="lp-faixa"><div class="lp-in"><div class="grade">${destaques.map(([i,t,d]) => `<div class="it"><span class="ic">${ICO(i)}</span><b>${t}</b><span>${d}</span></div>`).join('')}</div></div></section>
 
+    <section class="lp-eventos" id="lp-agenda"><div class="lp-in">
+      <div><h2>Próximos eventos</h2>${tem('secretaria') ? `<button class="lnk" onclick="go('secretaria-agenda')">Gerenciar agenda →</button>` : ''}</div>
+      <div class="lp-evs">${evs.length ? evs.slice(0,3).map((a, i) => { const [,m,d] = a.data.split('-');
+        return `<div class="lp-ev"><div class="d"><b>${d}</b><span>${MESES[+m-1].slice(0,3)}</span></div><div class="tx"><b>${esc(a.titulo)}</b><span>${[a.hora, a.local].filter(Boolean).map(esc).join(' · ') || diaSemana(a.data)}</span></div>${i !== 1 ? `<div class="th" style="${arteFoto(i + 1)}"></div>` : ''}</div>`; }).join('') : '<p class="note">Nenhum evento agendado.</p>'}</div>
+    </div></section>
+
     <section class="lp-escuro" id="lp-ministerios"><div class="lp-in">
       <div><h2>Nossos ministérios</h2><p>Escolha onde servir. Há um lugar para cada dom e cada idade.</p>
         <button class="btn claro" onclick="irSecao('lp-agenda')">Ver a agenda<svg class="lp-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">${ICL.seta}</svg></button></div>
@@ -1886,12 +1892,6 @@ V.inicio = () => {
 
     ${historiaHome()}
     ${transpHome()}
-
-    <section class="lp-eventos" id="lp-agenda"><div class="lp-in">
-      <div><h2>Próximos eventos</h2>${tem('secretaria') ? `<button class="lnk" onclick="go('secretaria-agenda')">Gerenciar agenda →</button>` : ''}</div>
-      <div class="lp-evs">${evs.length ? evs.slice(0,3).map((a, i) => { const [,m,d] = a.data.split('-');
-        return `<div class="lp-ev"><div class="d"><b>${d}</b><span>${MESES[+m-1].slice(0,3)}</span></div><div class="tx"><b>${esc(a.titulo)}</b><span>${[a.hora, a.local].filter(Boolean).map(esc).join(' · ') || diaSemana(a.data)}</span></div>${i !== 1 ? `<div class="th" style="${arteFoto(i + 1)}"></div>` : ''}</div>`; }).join('') : '<p class="note">Nenhum evento agendado.</p>'}</div>
-    </div></section>
     ${rodapePublico()}
   </div>`;
 };
