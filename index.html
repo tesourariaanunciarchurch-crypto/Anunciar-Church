@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; manifest-src 'self' data: blob:; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src https://www.google.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; manifest-src 'self' data: blob:; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src https://www.google.com https://maps.google.com">
 <meta name="referrer" content="no-referrer">
 <title>Anunciar Church</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1121,7 +1121,7 @@ body.restrito .menu > a svg{color:#fff;opacity:.85}
 .lp-local .lp-btns{display:flex;gap:10px;flex-wrap:wrap}
 .loc-mapa{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#1b2723;color:#e9e4da}
 .loc-mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.loc-aviso{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;padding:24px;text-align:center}
+.loc-aviso{color:inherit;text-decoration:none;position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;padding:24px;text-align:center}
 .loc-aviso svg{width:40px;height:40px;color:#b8955a}
 .loc-aviso p{margin:0;font-size:.85rem;opacity:.8;max-width:24rem}
 .lp-end{background:none;border:0;cursor:pointer;font:inherit;text-align:left}
@@ -1843,7 +1843,7 @@ const localHome = () => !CFG.endereco ? '' : `<section class="lp-local" id="lp-l
     <div class="loc-tx"><div class="lp-rot">Venha nos visitar</div><h2>Onde estamos</h2>
       <p class="loc-end">${SVG(IC.local)}<span>${esc(CFG.endereco)}</span></p>
       <div class="lp-btns"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${mapsQ()}" target="_blank" rel="noopener noreferrer">Como chegar (Google Maps)</a><a class="btn ghost" href="https://waze.com/ul?q=${mapsQ()}&navigate=yes" target="_blank" rel="noopener noreferrer">Abrir no Waze</a></div></div>
-    <div class="loc-mapa" id="lp-mapa"><iframe title="Mapa com a localização da igreja" src="https://www.google.com/maps?q=${mapsQ()}&output=embed" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe></div>
+    <div class="loc-mapa" id="lp-mapa"><a class="loc-aviso" href="https://www.google.com/maps/search/?api=1&query=${mapsQ()}" target="_blank" rel="noopener noreferrer">${SVG(IC.local)}<p>Toque para ver a igreja no mapa</p></a><iframe title="Mapa com a localização da igreja" src="https://maps.google.com/maps?q=${mapsQ()}&z=16&output=embed" loading="lazy" allowfullscreen></iframe></div>
   </div></section>`;
 function rodapePublico(){
   return `<section class="lp-final"><div class="lp-in">
