@@ -1126,6 +1126,37 @@ body.restrito .menu > a svg{color:#fff;opacity:.85}
 .loc-aviso p{margin:0;font-size:.85rem;opacity:.8;max-width:24rem}
 .lp-end{background:none;border:0;cursor:pointer;font:inherit;text-align:left}
 @media (max-width:900px){.lp-local .lp-in{grid-template-columns:1fr;gap:26px}.lp-local{padding:48px 0}.lp-local .lp-btns{flex-wrap:wrap}}
+
+/* =====================================================================
+   Site público nas cores oficiais da igreja (área restrita tem tema próprio)
+   ===================================================================== */
+body.publico{
+  --bg:#f2f7fc;--paper:#ffffff;--band:#e4eef8;--soft:#e6f4fe;--line:#d5e2ef;
+  --ink:#000f22;--muted:#5a6b80;
+  --side:#1b3554;--side-ink:#ffffff;--side-muted:#c0e6fd;--side-line:rgba(192,230,253,.18);
+  --dark:#000f22;--dark-ink:#ffffff;
+  --gold:#3f6593;--gold-d:#1b3554;
+  --scrim:rgba(0,15,34,.55);
+  --shadow:0 2px 4px rgba(27,53,84,.05),0 12px 28px rgba(27,53,84,.09);
+}
+body.publico .lp-hero p.lead,body.publico .lp-play{color:#1b3554}
+body.publico .lp-play i{border-color:#1b3554}
+body.publico .lp-verso{background:rgba(0,15,34,.72)}
+body.publico .lp-card .foto .tag{background:rgba(0,15,34,.8)}
+body.publico .lp-missao p,body.publico .lp-hist .hist-texto p,body.publico .lp-transp .transp-top p,body.publico .loc-end{color:#2b3f57}
+body.publico .loc-end svg,body.publico .loc-aviso svg{color:#5b86b6}
+body.publico .loc-mapa{background:#1b3554;color:#e6f4fe}
+body.publico .linha::before{background:linear-gradient(#3f6593,rgba(91,134,182,.15))}
+/* detalhes em azul-claro sobre fundo escuro */
+body.publico .lp-escuro,body.publico .lp-final,body.publico .lp-topo,body.publico .lp-rodape,body.publico .menu{--gold:#80aad3;--gold-d:#c0e6fd}
+body.publico .lp-escuro .btn:not(.claro):not(.ghost),body.publico .lp-final .btn:not(.insta){background:#5b86b6;color:#fff}
+body.publico .lp-rodape{background:#000f22}
+body.publico .lp-eventos{background:var(--band)}
+body.publico .lp-card .foto{color:rgba(192,230,253,.9)}
+@media (max-width:899px){
+  body.publico #tabbar.ig{background:rgba(0,15,34,.42)}
+  body.publico #tabbar.ig .eu{background:linear-gradient(135deg,#5b86b6,#1b3554)}
+}
 </style></head><body>
 
 <div class="shell" id="shell">
@@ -1770,46 +1801,46 @@ function arteCapa(){
   let arvores = ''; [[1040,600,70],[1080,610,95],[1125,604,62],[1500,600,110],[1555,612,80],[1600,606,120],[900,620,58],[1680,640,90]].forEach(([x,y,h]) => arvores += pinheiro(x,y,h));
   return `<svg class="arte" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs>
-      <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa7a2"/><stop offset=".35" stop-color="#e9dcc3"/><stop offset=".62" stop-color="#f3e3c2"/><stop offset="1" stop-color="#d8b98a"/></linearGradient>
-      <radialGradient id="sol" cx=".66" cy=".55" r=".45"><stop offset="0" stop-color="#fff6dc" stop-opacity="1"/><stop offset=".35" stop-color="#f6d9a0" stop-opacity=".75"/><stop offset="1" stop-color="#f6d9a0" stop-opacity="0"/></radialGradient>
-      <linearGradient id="esq" x1="0" x2="1"><stop offset="0" stop-color="#f4ead8" stop-opacity=".9"/><stop offset=".45" stop-color="#f4ead8" stop-opacity=".35"/><stop offset=".7" stop-color="#f4ead8" stop-opacity="0"/></linearGradient>
-      <linearGradient id="dom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d58e"/><stop offset="1" stop-color="#a77b33"/></linearGradient>
+      <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b86b6"/><stop offset=".35" stop-color="#a9cdee"/><stop offset=".62" stop-color="#d9efff"/><stop offset="1" stop-color="#c0e6fd"/></linearGradient>
+      <radialGradient id="sol" cx=".66" cy=".55" r=".45"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset=".35" stop-color="#e6f4fe" stop-opacity=".75"/><stop offset="1" stop-color="#e6f4fe" stop-opacity="0"/></radialGradient>
+      <linearGradient id="esq" x1="0" x2="1"><stop offset="0" stop-color="#f2f7fc" stop-opacity=".9"/><stop offset=".45" stop-color="#f2f7fc" stop-opacity=".35"/><stop offset=".7" stop-color="#f2f7fc" stop-opacity="0"/></linearGradient>
+      <linearGradient id="dom" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6f4fe"/><stop offset="1" stop-color="#3f6593"/></linearGradient>
     </defs>
     <rect width="1600" height="700" fill="url(#ceu)"/>
     <rect width="1600" height="700" fill="url(#sol)"/>
-    <path d="M0 470 C140 420 260 455 380 430 S620 380 760 420 S1010 360 1160 400 S1420 350 1600 390 V700 H0Z" fill="#b9b3a0" opacity=".55"/>
-    <path d="M0 520 C160 470 300 505 470 480 S760 440 900 470 S1180 430 1320 455 S1500 440 1600 450 V700 H0Z" fill="#8d917f" opacity=".6"/>
-    <path d="M0 575 C200 540 340 560 520 545 S860 515 1000 535 S1300 505 1460 525 L1600 520 V700 H0Z" fill="#5d6656" opacity=".75"/>
-    <g fill="#e8d3a6" opacity=".92" transform="translate(1210 300) scale(.78)">
-      <rect x="-20" y="150" width="200" height="150" fill="#efe3c9"/>
-      <rect x="40" y="70" width="80" height="90" fill="#f3e8d0"/>
+    <path d="M0 470 C140 420 260 455 380 430 S620 380 760 420 S1010 360 1160 400 S1420 350 1600 390 V700 H0Z" fill="#80aad3" opacity=".55"/>
+    <path d="M0 520 C160 470 300 505 470 480 S760 440 900 470 S1180 430 1320 455 S1500 440 1600 450 V700 H0Z" fill="#5b86b6" opacity=".6"/>
+    <path d="M0 575 C200 540 340 560 520 545 S860 515 1000 535 S1300 505 1460 525 L1600 520 V700 H0Z" fill="#3f6593" opacity=".75"/>
+    <g fill="#ffffff" opacity=".92" transform="translate(1210 300) scale(.78)">
+      <rect x="-20" y="150" width="200" height="150" fill="#f4f9fe"/>
+      <rect x="40" y="70" width="80" height="90" fill="#ffffff"/>
       <path d="M30 78 C30 10 130 10 130 78Z" fill="url(#dom)"/>
-      <rect x="77" y="-12" width="6" height="40" fill="#a77b33"/><rect x="66" y="0" width="28" height="5" fill="#a77b33"/>
-      <rect x="-90" y="60" width="60" height="240" fill="#efe3c9"/>
+      <rect x="77" y="-12" width="6" height="40" fill="#3f6593"/><rect x="66" y="0" width="28" height="5" fill="#3f6593"/>
+      <rect x="-90" y="60" width="60" height="240" fill="#f4f9fe"/>
       <path d="M-96 64 C-96 20 -24 20 -24 64Z" fill="url(#dom)"/>
-      <rect x="-63" y="-10" width="5" height="34" fill="#a77b33"/><rect x="-72" y="0" width="23" height="4" fill="#a77b33"/>
-      <g fill="#7d6b52" opacity=".55"><rect x="-75" y="110" width="12" height="26" rx="6"/><rect x="-55" y="110" width="12" height="26" rx="6"/><rect x="60" y="100" width="12" height="30" rx="6"/><rect x="88" y="100" width="12" height="30" rx="6"/><rect x="10" y="200" width="16" height="40" rx="8"/><rect x="70" y="200" width="16" height="40" rx="8"/><rect x="130" y="200" width="16" height="40" rx="8"/></g>
+      <rect x="-63" y="-10" width="5" height="34" fill="#3f6593"/><rect x="-72" y="0" width="23" height="4" fill="#3f6593"/>
+      <g fill="#3f6593" opacity=".55"><rect x="-75" y="110" width="12" height="26" rx="6"/><rect x="-55" y="110" width="12" height="26" rx="6"/><rect x="60" y="100" width="12" height="30" rx="6"/><rect x="88" y="100" width="12" height="30" rx="6"/><rect x="10" y="200" width="16" height="40" rx="8"/><rect x="70" y="200" width="16" height="40" rx="8"/><rect x="130" y="200" width="16" height="40" rx="8"/></g>
     </g>
-    <g fill="#2a3a31">${arvores}</g>
-    <path d="M0 640 C220 610 420 630 640 615 S1100 600 1300 630 S1500 640 1600 630 V700 H0Z" fill="#1b2723"/>
+    <g fill="#1b3554">${arvores}</g>
+    <path d="M0 640 C220 610 420 630 640 615 S1100 600 1300 630 S1500 640 1600 630 V700 H0Z" fill="#1b3554"/>
     <rect width="1600" height="700" fill="url(#esq)"/>
-    <g stroke="#3e4a44" stroke-width="2" fill="none" opacity=".6"><path d="M650 140 l10 6 l10 -6"/><path d="M700 170 l7 4 l7 -4"/><path d="M560 250 l8 5 l8 -5"/></g>
+    <g stroke="#1b3554" stroke-width="2" fill="none" opacity=".6"><path d="M650 140 l10 6 l10 -6"/><path d="M700 170 l7 4 l7 -4"/><path d="M560 250 l8 5 l8 -5"/></g>
   </svg>`;
 }
 function arteFoto(k){
-  const tons = [['#3b2c1e','#15100c'],['#2b3328','#11160f'],['#3a2a2a','#140e0e'],['#2a2f38','#0f1115']][k % 4];
-  return `background:radial-gradient(circle at 72% 28%, rgba(240,196,120,.55), transparent 42%),radial-gradient(circle at 20% 80%, rgba(240,196,120,.18), transparent 40%),linear-gradient(160deg,${tons[0]},${tons[1]})`;
+  const tons = [['#3f6593','#000f22'],['#1b3554','#000f22'],['#5b86b6','#1b3554'],['#2a4a72','#000f22']][k % 4];
+  return `background:radial-gradient(circle at 72% 28%, rgba(192,230,253,.55), transparent 42%),radial-gradient(circle at 20% 80%, rgba(192,230,253,.18), transparent 40%),linear-gradient(160deg,${tons[0]},${tons[1]})`;
 }
 function arteMissao(){
   return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs><radialGradient id="luz" cx=".62" cy=".3" r=".7"><stop offset="0" stop-color="#f6d79a"/><stop offset=".4" stop-color="#9c6d3a"/><stop offset="1" stop-color="#2a1c12"/></radialGradient></defs>
+    <defs><radialGradient id="luz" cx=".62" cy=".3" r=".7"><stop offset="0" stop-color="#e6f4fe"/><stop offset=".4" stop-color="#5b86b6"/><stop offset="1" stop-color="#000f22"/></radialGradient></defs>
     <rect width="400" height="300" fill="url(#luz)"/>
-    <g fill="#1d140d" opacity=".85"><rect x="0" y="210" width="400" height="90"/><ellipse cx="200" cy="212" rx="210" ry="14"/></g>
-    <g fill="#f3e5c6"><path d="M110 205 C150 190 190 192 200 200 C210 192 250 190 290 205 L290 215 C250 202 210 204 200 212 C190 204 150 202 110 215Z"/></g>
-    <g stroke="#b99a63" stroke-width="1" opacity=".7"><path d="M125 206 C150 198 180 198 196 204"/><path d="M204 204 C220 198 250 198 275 206"/></g>
-    <rect x="300" y="150" width="14" height="58" fill="#f1e2c0"/><path d="M307 128 C300 138 302 146 307 148 C312 146 314 138 307 128Z" fill="#ffd27a"/>
+    <g fill="#000f22" opacity=".85"><rect x="0" y="210" width="400" height="90"/><ellipse cx="200" cy="212" rx="210" ry="14"/></g>
+    <g fill="#ffffff"><path d="M110 205 C150 190 190 192 200 200 C210 192 250 190 290 205 L290 215 C250 202 210 204 200 212 C190 204 150 202 110 215Z"/></g>
+    <g stroke="#80aad3" stroke-width="1" opacity=".7"><path d="M125 206 C150 198 180 198 196 204"/><path d="M204 204 C220 198 250 198 275 206"/></g>
+    <rect x="300" y="150" width="14" height="58" fill="#f4f9fe"/><path d="M307 128 C300 138 302 146 307 148 C312 146 314 138 307 128Z" fill="#ffd27a"/>
     <circle cx="307" cy="140" r="26" fill="#ffd27a" opacity=".18"/>
-    <rect x="80" y="160" width="10" height="46" fill="#f1e2c0"/><path d="M85 143 C80 151 81 157 85 158 C89 157 90 151 85 143Z" fill="#ffd27a"/>
+    <rect x="80" y="160" width="10" height="46" fill="#f4f9fe"/><path d="M85 143 C80 151 81 157 85 158 C89 157 90 151 85 143Z" fill="#ffd27a"/>
     <circle cx="85" cy="152" r="18" fill="#ffd27a" opacity=".16"/>
   </svg>`;
 }
