@@ -1186,7 +1186,48 @@ body.publico .lp-corpo h2{font-family:var(--f-display);font-weight:500}
 .lp-escuro .lp-in > div:first-child p{margin:0}
 @media (max-width:900px){.lp-eventos .lp-in{grid-template-columns:1fr}.lp-eventos h2{white-space:normal}}
 @media (min-width:1100px){.lp-final h2{white-space:nowrap}}
-</style></head><body>
+
+/* =====================================================================
+   Modo noturno (site e área restrita)
+   ===================================================================== */
+.topo-tema{border:0;background:none;color:inherit;width:40px;height:40px;display:grid;place-items:center;margin-left:auto;margin-right:4px}
+.topo-tema svg{width:22px;height:22px}
+html.escuro{color-scheme:dark}
+html.escuro body.publico{
+  --bg:#000f22;--paper:#0b1f38;--band:#071a31;--soft:#12294a;--line:#1f3a5c;
+  --ink:#e9f2fb;--muted:#9bb1c9;--side:#0b1f38;--side2:rgba(192,230,253,.1);--side-line:rgba(192,230,253,.14);
+  --dark:#1b3554;--gold:#5b86b6;--gold-d:#c0e6fd;--scrim:rgba(0,0,0,.6);
+  --shadow:0 2px 4px rgba(0,0,0,.25),0 12px 28px rgba(0,0,0,.35);background:#000f22;color:var(--ink)
+}
+html.escuro body.publico .lp-hero .arte{filter:brightness(.32) saturate(1.3)}
+html.escuro body.publico .lp-hero,html.escuro body.publico .lp-hero p.lead,html.escuro body.publico .lp-play,html.escuro body.publico .lp-logo,html.escuro body.publico .lp-links button,html.escuro body.publico .lp-burger,html.escuro body.publico .lp-eyebrow,html.escuro body.publico .lp-cta .insta-ic{color:#e9f2fb}
+html.escuro body.publico .lp-play i{border-color:#c0e6fd}
+html.escuro body.publico .lp-logo .logo-full{color:#fff}
+html.escuro body.publico .lp-hero h1 span{color:#80aad3}
+html.escuro body.publico .lp-missao p,html.escuro body.publico .lp-hist .hist-texto p,html.escuro body.publico .lp-transp .transp-top p,html.escuro body.publico .loc-end,html.escuro body.publico .legal,html.escuro body.publico .legal p{color:#c9d8e8}
+html.escuro body.publico .lp-local{background:#071a31}
+html.escuro body.publico .lp-rodape{background:#00091a}
+html.escuro body.publico .lp-cta .insta-ic{border-color:rgba(233,242,251,.5)}
+html.escuro body.restrito{
+  --bg:#000b1a;--paper:#0b1f38;--ink:#e9f2fb;--muted:#9bb1c9;--line:#1f3a5c;--soft:#12294a;--band:#08192e;
+  --dark:#1b3554;--gold:#80aad3;--gold-d:#c0e6fd;
+  --shadow:0 10px 30px -12px rgba(0,0,0,.6),0 2px 6px rgba(0,0,0,.3);background:var(--bg);color:var(--ink)
+}
+
+html.escuro body.restrito :is(.comeco){background:#0b1f38;border-color:#3f6593}
+html.escuro body.restrito :is(.scroll-org,.sheet,.topbar,.subtabs){background:#0b1f38;color:var(--ink)}
+html.escuro body.restrito :is(.btn.ghost,.btn.claro){background:#12294a;color:#e6f4fe;box-shadow:inset 0 0 0 1.5px #3f6593}
+html.escuro body.restrito .filters button{background:#12294a;color:#c9d8e8}
+html.escuro body.restrito .filters button[aria-pressed="true"]{background:#5b86b6;color:#fff}
+html.escuro body.restrito :is(input,select,textarea,input.search,.pick input,.pick select,.filtrobar input,.filtrobar select),html.escuro body.restrito .sheet :is(input,select,textarea),html.escuro body.restrito .sheet :is(input,select,textarea):focus{background:#071a31;color:var(--ink);border-color:#1f3a5c}
+html.escuro body.restrito .sheet :is(input,select,textarea):focus{outline-color:#1b3554}
+html.escuro body.restrito .tabela th{background:#12294a}
+html.escuro body.restrito .btn:not(.ghost):not(.claro):not(.insta){background:#5b86b6;color:#fff}
+html.escuro body.restrito .o-av{background:#12294a}
+html.escuro body.restrito [style*="background:#f4f7fb"]{background:#12294a!important}
+html.escuro .loc-mapa iframe{color-scheme:light}
+html.escuro body.publico :is(input,select,textarea){background:#071a31;color:var(--ink);border-color:#1f3a5c}
+</style><script>try{var t=localStorage.getItem('igreja-tema');if(t==='escuro'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('escuro')}catch(e){}</script></head><body>
 
 <div class="shell" id="shell">
   <aside class="side" id="side" aria-label="Menu">
@@ -1198,6 +1239,7 @@ body.publico .lp-corpo h2{font-family:var(--f-display);font-weight:500}
   <div class="page">
     <div class="topbar">
       <div class="mono" id="mono2"></div><div class="tp-txt"><b id="nomeTopo"></b><span id="tituloTopo"></span></div>
+      <button class="tema-ic topo-tema" id="temaTopo" onclick="alternarTema()" aria-label="Alternar modo noturno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
       <button class="burger" id="burger" aria-label="Abrir menu" aria-controls="side"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     </div>
     <main id="main"><div class="wrap"><div class="empty">Carregando…</div></div></main>
@@ -1352,6 +1394,7 @@ const IC = {
   sair:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/>',
   chave:'<circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3L21 2m-4 4l3 3m-6-1l2 2"/>',
   lapis:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  lua:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',sol:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   insta:'<rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/>',
   cadeado:'<rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
   relogio:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
@@ -1877,6 +1920,9 @@ const RAMO = `<svg class="ramo" viewBox="0 0 120 180" fill="none" stroke="curren
 
 let lpPag = 0;
 
+const TEMA_KEY = 'igreja-tema', escuro = () => document.documentElement.classList.contains('escuro');
+const btnTema = cls => `<button class="${cls}" onclick="alternarTema()" aria-label="${escuro() ? 'Usar modo claro' : 'Usar modo noturno'}" title="${escuro() ? 'Modo claro' : 'Modo noturno'}">${SVG(escuro() ? IC.sol : IC.lua)}</button>`;
+function alternarTema(){ const e = !escuro(); document.documentElement.classList.toggle('escuro', e); try { localStorage.setItem(TEMA_KEY, e ? 'escuro' : 'claro'); } catch(x){} const tb = document.getElementById('temaTopo'); if (tb) tb.innerHTML = SVG(e ? IC.sol : IC.lua); render(); }
 const instaUrl = () => CFG.instagram ? 'https://www.instagram.com/' + encodeURIComponent(CFG.instagram) + '/' : '';
 const linkInsta = (cls, conteudo, rotulo) => instaUrl() ? `<a class="${cls}" href="${instaUrl()}" target="_blank" rel="noopener noreferrer" aria-label="${esc(rotulo || 'Instagram da igreja (abre em nova aba)')}">${conteudo}</a>` : '';
 function navPublica(){
@@ -1891,7 +1937,7 @@ function navPublica(){
       <button onclick="irSecao('lp-agenda')">Agenda</button>
       <button onclick="go('contribuir')">Contribuir</button>
     </nav>
-    <div class="lp-cta">${linkInsta('insta-ic', SVG(IC.insta))}${EU ? `<button class="btn" onclick="go('painel')">Painel</button>` : `<button class="btn" onclick="entrar()">Área restrita</button>`}
+    <div class="lp-cta">${btnTema('insta-ic tema-ic')}${linkInsta('insta-ic', SVG(IC.insta))}${EU ? `<button class="btn" onclick="go('painel')">Painel</button>` : `<button class="btn" onclick="entrar()">Área restrita</button>`}
       <button class="lp-burger" onclick="document.body.classList.add('menu-aberto')" aria-label="Abrir menu">${ICO('menu')}</button></div>
   </div></header>`;
 }
@@ -3324,7 +3370,7 @@ function render(){
   $('#shell').classList.toggle('restrito', !!EU);
 
   const item = (rota, nome, ic, n, cls='') => `<button class="${cls}" title="${esc(nome)}" ${rota===tab ? 'aria-current="page"' : ''} onclick="go('${rota}')">${ic ? SVG(IC[ic]) : ''}<span>${nome}</span>${n ? `<span class="count">${n}</span>` : ''}</button>`;
-  const igreja = `<div class="grp-t">${EU ? 'Site da igreja' : 'Igreja'}</div>${item('inicio','Início','inicio')}${item('historia','Nossa história','livro')}<button onclick="document.body.classList.remove('menu-aberto');irSecao('lp-transparencia')">${SVG(IC.tesouraria)}<span>Arrecadação e gastos</span></button>${item('contribuir','Contribuir','contribuir')}${CFG.endereco ? `<button onclick="document.body.classList.remove('menu-aberto');irSecao('lp-local')">${SVG(IC.local)}<span>Localização</span></button>` : ''}${linkInsta('', SVG(IC.insta) + '<span>Instagram</span>')}`;
+  const igreja = `<div class="grp-t">${EU ? 'Site da igreja' : 'Igreja'}</div>${item('inicio','Início','inicio')}${item('historia','Nossa história','livro')}<button onclick="document.body.classList.remove('menu-aberto');irSecao('lp-transparencia')">${SVG(IC.tesouraria)}<span>Arrecadação e gastos</span></button>${item('contribuir','Contribuir','contribuir')}${CFG.endereco ? `<button onclick="document.body.classList.remove('menu-aberto');irSecao('lp-local')">${SVG(IC.local)}<span>Localização</span></button>` : ''}${linkInsta('', SVG(IC.insta) + '<span>Instagram</span>')}<button onclick="alternarTema()">${SVG(escuro() ? IC.sol : IC.lua)}<span>${escuro() ? 'Modo claro' : 'Modo noturno'}</span></button>`;
   let menu = '';
   if (EU){
     /* só aparece o que esta pessoa pode acessar (as regras do banco garantem o mesmo) */
@@ -3476,6 +3522,7 @@ V.privacidade = () => { const ig = cfgv('nomeIgreja', 'nome da igreja'); return 
 <tr><td>Google Fonts (fonts.googleapis.com e fonts.gstatic.com)</td><td>Fontes de letra do site. Não grava cookie, mas recebe o seu endereço IP</td><td>Terceiros, só com a sua permissão</td></tr>
 <tr><td>Sessão de login (sb-…-auth-token)</td><td>Manter você conectado na área restrita, com segurança</td><td>Necessário</td></tr>
 <tr><td>jsDelivr (cdn.jsdelivr.net)</td><td>Entrega a biblioteca que conecta o site ao banco de dados. Recebe o seu endereço IP</td><td>Necessário</td></tr>
+<tr><td>Preferência de tema (igreja-tema)</td><td>Lembra se você escolheu o modo claro ou o noturno. Fica só no seu aparelho</td><td>Necessário</td></tr>
 <tr><td>Google Maps (www.google.com)</td><td>Mapa com a localização da igreja. Recebe o seu endereço IP e pode gravar cookies do Google</td><td>Terceiros, carregado ao abrir a seção "Onde estamos" da página inicial</td></tr>
 <tr><td>cdnjs, da Cloudflare (cdnjs.cloudflare.com)</td><td>Biblioteca de animações (GSAP). Recebe o seu endereço IP</td><td>Terceiros, só com a sua permissão</td></tr>
 </tbody></table></div>
@@ -4058,7 +4105,7 @@ const removerMinhaFoto = () => { if (!confirm('Remover a sua foto?')) return; te
   $('#nome').textContent = nome;
   $('#sub').textContent = CFG.subtitulo || '';
   const letra = (nome.replace(/^(igreja|comunidade|ministério|assembleia)\s+(de\s+|da\s+|do\s+)?/i,'').trim()[0] || 'I').toUpperCase();
-  $('#mono').innerHTML = '<span class="logo-full"></span><span class="medalha so-icone"><span class="logo-img"></span></span>'; $('#mono2').innerHTML = '<span class="medalha"><span class="logo-img"></span></span>'; $('#nomeTopo').textContent = nome;
+  { const tb = document.getElementById('temaTopo'); if (tb) tb.innerHTML = SVG(escuro() ? IC.sol : IC.lua); } $('#mono').innerHTML = '<span class="logo-full"></span><span class="medalha so-icone"><span class="logo-img"></span></span>'; $('#mono2').innerHTML = '<span class="medalha"><span class="logo-img"></span></span>'; $('#nomeTopo').textContent = nome;
 
   $('#burger').onclick = () => document.body.classList.add('menu-aberto');
   $('#veil').onclick = () => document.body.classList.remove('menu-aberto');
