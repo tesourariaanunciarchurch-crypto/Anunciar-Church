@@ -1176,6 +1176,16 @@ body.restrito.menu-mini #mono .so-icone{display:inline-flex}
 .hier-pub{margin-top:14px;max-width:100%}
 .hier-pub .o-no{cursor:default}
 body.publico .lp-corpo h2{font-family:var(--f-display);font-weight:500}
+
+/* títulos em uma linha só */
+.lp-eventos .lp-in{grid-template-columns:auto minmax(0,1fr);gap:40px}
+.lp-eventos h2{white-space:nowrap}
+.lp-escuro .lp-in{grid-template-columns:1fr;gap:22px}
+.lp-escuro .lp-in > div:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:6px 28px}
+.lp-escuro h2::after{display:none}
+.lp-escuro .lp-in > div:first-child p{margin:0}
+@media (max-width:900px){.lp-eventos .lp-in{grid-template-columns:1fr}.lp-eventos h2{white-space:normal}}
+@media (min-width:1100px){.lp-final h2{white-space:nowrap}}
 </style></head><body>
 
 <div class="shell" id="shell">
@@ -1898,7 +1908,7 @@ const localHome = () => !CFG.endereco ? '' : `<section class="lp-local" id="lp-l
 function rodapePublico(){
   return `<section class="lp-final"><div class="lp-in">
       <span class="lp-pomba">${ICO('pomba')}</span>
-      <h2>Dê o primeiro passo<br>e caminhe com a gente</h2>
+      <h2>Dê o primeiro passo e caminhe com a gente</h2>
       <p>Venha a um culto, conheça um ministério ou contribua com a obra da igreja.</p>
       <div class="lp-btns">${linkInsta('btn insta', SVG(IC.insta) + 'Siga no Instagram')}<button class="btn" onclick="go('contribuir')">Contribuir<svg class="lp-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">${ICL.seta}</svg></button></div>
     </div></section>
@@ -1976,7 +1986,7 @@ V.inicio = () => {
 };
 
 V.contribuir = () => `<div class="lp">
-  <section class="lp-topo">${navPublica()}<div class="lp-in"><div class="lp-eyebrow" style="color:var(--side-muted)">Contribua</div><h1>Dízimos, ofertas<br><span>e alimentos</span></h1><p>Sua contribuição sustenta os cultos, os ministérios e a ajuda às famílias do bairro.</p></div></section>
+  <section class="lp-topo">${navPublica()}<div class="lp-in"><div class="lp-eyebrow" style="color:var(--side-muted)">Contribua</div><h1>Dízimos, ofertas <span>e alimentos</span></h1><p>Sua contribuição sustenta os cultos, os ministérios e a ajuda às famílias do bairro.</p></div></section>
   <section class="lp-corpo"><div class="lp-in"><div class="cols">
     <div style="display:flex;flex-direction:column;gap:14px">
       ${campanhaCard(false)}
@@ -3413,7 +3423,7 @@ const paginaLegal = (em, titulo, corpo) => `<div class="lp">
 </div>`;
 const TIPOS_LGPD = ['Confirmar se vocês tratam meus dados', 'Acessar meus dados', 'Corrigir dados incorretos', 'Eliminar meus dados', 'Levar meus dados para outra instituição (portabilidade)', 'Revogar meu consentimento', 'Saber com quem os dados foram compartilhados', 'Outro assunto'];
 
-V.privacidade = () => { const ig = cfgv('nomeIgreja', 'nome da igreja'); return paginaLegal('Documento legal', 'Política de Privacidade<br><span>e Cookies</span>', `
+V.privacidade = () => { const ig = cfgv('nomeIgreja', 'nome da igreja'); return paginaLegal('Documento legal', 'Política de Privacidade <span>e Cookies</span>', `
 <p class="note">Versão ${POLITICA_VERSAO}, de ${POLITICA_DATA}. Este texto explica como ${ig} cuida dos seus dados pessoais, de acordo com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, a LGPD).</p>
 <h2>1. Quem é responsável pelos seus dados</h2>
 <p>${ig}, CNPJ ${cfgv('cnpj', 'CNPJ')}, com sede em ${cfgv('endereco', 'endereço completo')}. Para falar sobre privacidade, escreva para ${cfgv('emailPrivacidade', 'e-mail de privacidade')}${CFG.encarregado ? ' (responsável: ' + esc(CFG.encarregado) + ')' : ''} ou use a página <a href="#" onclick="event.preventDefault();go('meus-dados')">Seus direitos</a>.</p>
@@ -3473,7 +3483,7 @@ V.privacidade = () => { const ig = cfgv('nomeIgreja', 'nome da igreja'); return 
 <h2>10. Mudanças neste texto</h2>
 <p>Quando esta política mudar, a versão e a data no topo serão atualizadas.</p>`); };
 
-V.termos = () => { const ig = cfgv('nomeIgreja', 'nome da igreja'); return paginaLegal('Documento legal', 'Termos<br><span>de Uso</span>', `
+V.termos = () => { const ig = cfgv('nomeIgreja', 'nome da igreja'); return paginaLegal('Documento legal', 'Termos <span>de Uso</span>', `
 <p class="note">Versão ${POLITICA_VERSAO}, de ${POLITICA_DATA}.</p>
 <h2>1. Sobre o site</h2>
 <p>Este site é mantido por ${ig}, CNPJ ${cfgv('cnpj', 'CNPJ')}. Ele divulga a igreja, seus ministérios, eventos e campanhas, e tem uma área restrita para a organização interna.</p>
@@ -3496,7 +3506,7 @@ V.termos = () => { const ig = cfgv('nomeIgreja', 'nome da igreja'); return pagin
 <h2>7. Mudanças e lei aplicável</h2>
 <p>Estes termos podem mudar, e a versão atual fica sempre nesta página. Valem as leis do Brasil, e fica eleito o foro da comarca de ${cfgv('cidade', 'cidade do foro')} para resolver conflitos.</p>`); };
 
-V['meus-dados'] = () => paginaLegal('Lei Geral de Proteção de Dados', 'Seus direitos<br><span>sobre os seus dados</span>', `
+V['meus-dados'] = () => paginaLegal('Lei Geral de Proteção de Dados', 'Seus direitos <span>sobre os seus dados</span>', `
 <p>Você pode pedir à igreja, a qualquer momento e sem custo, que confirme se trata seus dados, mostre quais são, corrija, elimine, leve para outra instituição ou retire o consentimento que você deu.</p>
 <p>Para sua segurança, vamos confirmar a sua identidade antes de entregar ou apagar qualquer informação. Respondemos em até <b>15 dias</b>.</p>
 <p><button class="btn" onclick="formTitular()">Fazer uma solicitação</button></p>
@@ -3962,7 +3972,7 @@ function atualizarTransp(){
 function trocarAnoTransp(y){ anoTransp = +y; if (transpCache[anoTransp]) atualizarTransp(); else { atualizarTransp(); carregarTransp(); } }
 const seletorAno = () => { const a = new Date().getFullYear(); return `<label class="pick" for="anoTransp">Ano <select id="anoTransp" onchange="trocarAnoTransp(this.value)">${[a, a - 1, a - 2].map(y => `<option value="${y}" ${y === anoTransp ? 'selected' : ''}>${y}</option>`).join('')}</select></label>`; };
 V.transparencia = () => `<div class="lp">
-  <section class="lp-topo">${navPublica()}<div class="lp-in"><div class="lp-eyebrow" style="color:var(--side-muted)">Prestação de contas</div><h1>Arrecadação<br><span>e gastos</span></h1><p>Como os dízimos, ofertas e doações estão sendo usados na obra da igreja.</p></div></section>
+  <section class="lp-topo">${navPublica()}<div class="lp-in"><div class="lp-eyebrow" style="color:var(--side-muted)">Prestação de contas</div><h1>Arrecadação <span>e gastos</span></h1><p>Como os dízimos, ofertas e doações estão sendo usados na obra da igreja.</p></div></section>
   <section class="lp-corpo"><div class="lp-in"><div class="transp-top"><span class="note">Atualizado conforme a tesouraria registra os lançamentos.</span>${seletorAno()}</div>${blocoTransp(transpCache[anoTransp])}</div></section>
   ${rodapePublico()}
 </div>`;
