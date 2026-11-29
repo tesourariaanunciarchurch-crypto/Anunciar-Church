@@ -42,3 +42,4 @@ jobs:
             **/.git*/**
             .github/**
             README.md
+            coloracao-app/**
