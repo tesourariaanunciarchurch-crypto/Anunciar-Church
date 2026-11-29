@@ -3869,12 +3869,14 @@ function snapHierarquia(fotos){
     pessoas: pessoasDoCargo(c.nome).map(m => ({ n:m.nome, f: fotos && m.foto ? m.foto : '' })) }));
 }
 function formPublicarHier(){
-  const h = conteudoDe('hierarquia');
+  const h = conteudoDe('hierarquia'), o = cargosOrd().filter(x => x.c.nome !== 'Membro'), maxN = o.length ? Math.max(...o.map(x => x.d)) + 1 : 1;
+  const nv = ['Todos os níveis', ...Array.from({ length: Math.max(maxN - 1, 0) }, (_, i) => 'Até o nível ' + (i + 1))];
   folha({ titulo:'Mostrar a hierarquia no site', ok:'Publicar no site',
-    campos:[ { id:'nomes', type:'check', req:false, value: h.nomes !== false, label:'<b>Mostrar o nome das pessoas</b><br><small>Sem isso, aparecem só os cargos.</small>' },
+    campos:[ { id:'nivel', label:'Até qual nível aparece no site', type:'select', options:nv, value: h.nivel ? 'Até o nível ' + h.nivel : 'Todos os níveis', req:false },
+             { id:'nomes', type:'check', req:false, value: h.nomes !== false, label:'<b>Mostrar o nome das pessoas</b><br><small>Sem isso, aparecem só os cargos.</small>' },
              { id:'fotos', type:'check', req:false, value: !!h.fotos, label:'<b>Mostrar as fotos</b><br><small>Usa a foto do cadastro de membros.</small>' } ],
     topo:'<p class="note">O site é público. Antes de mostrar nomes e fotos, confirme que as pessoas concordam (LGPD). A publicação é uma foto do momento: depois de mudar cargos ou pessoas, publique de novo.</p>',
-    salvar: async v => { await salvarConteudo('hierarquia', { mostrar:true, nomes:!!v.nomes, fotos:!!v.fotos && !!v.nomes, em:hojeISO(), nos:snapHierarquia(!!v.fotos && !!v.nomes).map(x => v.nomes ? x : { ...x, pessoas:x.pessoas.map(() => ({ n:'', f:'' })) }) }); await atualizar(); toast('Hierarquia publicada no site'); } });
+    salvar: async v => { await salvarConteudo('hierarquia', { mostrar:true, nivel: /\d+/.test(v.nivel || '') ? +v.nivel.match(/\d+/)[0] : 0, nomes:!!v.nomes, fotos:!!v.fotos && !!v.nomes, em:hojeISO(), nos:snapHierarquia(!!v.fotos && !!v.nomes).map(x => v.nomes ? x : { ...x, pessoas:x.pessoas.map(() => ({ n:'', f:'' })) }) }); await atualizar(); toast('Hierarquia publicada no site'); } });
 }
 const tirarHier = () => tenta(async () => { const h = conteudoDe('hierarquia'); await salvarConteudo('hierarquia', { ...h, mostrar:false }); }, 'Hierarquia retirada do site');
 function hierarquiaPublica(){
@@ -3886,7 +3888,7 @@ function hierarquiaPublica(){
   const no = (x, d, cor) => { const ps = x.pessoas.filter(p => p.n), um = ps.length === 1 ? ps[0] : null;
     const txt = um ? `<b>${esc(um.n)}</b><span class="o-cargo">${esc(x.nome)}</span>` : `<b>${esc(x.nome)}</b>`;
     const gente = ps.length > 1 ? `<div class="o-gente">${ps.map(p => `<div class="o-p" title="${esc(p.n)}">${av(p)}<span>${esc(primeiro(p.n))}</span></div>`).join('')}</div>` : '';
-    const f = kids[x.id] || [];
+    const f = !h.nivel || d + 1 < h.nivel ? (kids[x.id] || []) : [];
     return `<li${cor ? ` style="--cor:${cor};--ln:${cor}"` : ''}><div class="o-no">${av(um, x.nome)}${txt}${gente}</div>${f.length ? `<ul>${f.map(y => no(y, d + 1, d === 0 ? CORES[ramo++ % CORES.length] : cor)).join('')}</ul>` : ''}</li>`; };
   return `<h2>Nossa liderança</h2><p class="note">Como a igreja está organizada: o conselho, a presidência e os cargos que servem em cada área.</p>
     <div class="scroll-org hier-pub"><div class="tree"><ul>${raiz.map(x => no(x, 0, '')).join('')}</ul></div></div>`;
