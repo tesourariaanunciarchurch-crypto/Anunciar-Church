@@ -3896,7 +3896,7 @@ function hierarquiaPublica(){
 V.historia = () => { const h = conteudoDe('historia'), marcos = (h.marcos || []).slice().sort((a, b) => String(a.ano).localeCompare(String(b.ano)));
   const vazio1 = !h.texto && !marcos.length;
   return `<div class="lp">
-  <section class="lp-topo">${navPublica()}<div class="lp-in"><div class="lp-eyebrow" style="color:var(--side-muted)">Quem somos</div><h1>Nossa<br><span>história</span></h1><p>${esc(h.chamada || 'Como Deus tem conduzido a nossa caminhada até aqui.')}</p></div></section>
+  <section class="lp-topo">${navPublica()}<div class="lp-in"><div class="lp-eyebrow" style="color:var(--side-muted)">Quem somos</div><h1>Nossa <span>história</span></h1><p>${esc(h.chamada || 'Como Deus tem conduzido a nossa caminhada até aqui.')}</p></div></section>
   <section class="lp-corpo"><div class="lp-in"><article class="legal hist-texto">
     ${h.fundacao ? `<div class="hist-fund"><span class="note">Desde</span><b>${esc(h.fundacao)}</b></div>` : ''}
     ${vazio1 ? '<p>Em breve vamos contar aqui a história da nossa igreja.</p>' : paragrafos(h.texto)}
