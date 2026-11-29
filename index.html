@@ -1843,7 +1843,7 @@ const localHome = () => !CFG.endereco ? '' : `<section class="lp-local" id="lp-l
     <div class="loc-tx"><div class="lp-rot">Venha nos visitar</div><h2>Onde estamos</h2>
       <p class="loc-end">${SVG(IC.local)}<span>${esc(CFG.endereco)}</span></p>
       <div class="lp-btns"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${mapsQ()}" target="_blank" rel="noopener noreferrer">Como chegar (Google Maps)</a><a class="btn ghost" href="https://waze.com/ul?q=${mapsQ()}&navigate=yes" target="_blank" rel="noopener noreferrer">Abrir no Waze</a></div></div>
-    <div class="loc-mapa" id="lp-mapa"><div class="loc-aviso">${SVG(IC.local)}<p>O mapa é carregado do Google, que recebe o seu endereço IP.</p><button class="btn" onclick="mostrarMapa()">Mostrar mapa</button></div></div>
+    <div class="loc-mapa" id="lp-mapa"><iframe title="Mapa com a localização da igreja" src="https://www.google.com/maps?q=${mapsQ()}&output=embed" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe></div>
   </div></section>`;
 function rodapePublico(){
   return `<section class="lp-final"><div class="lp-in">
@@ -3298,7 +3298,6 @@ function render(){
   if (tab === 'setores-hierarquia') centralizarOrg();
   if (['tesouraria-fluxo','painel','transparencia','tesouraria-transparencia','inicio'].includes(tab)) ligarTooltip();
   if (['transparencia','tesouraria-transparencia','inicio'].includes(tab)) carregarTransp();
-  if (tab === 'inicio'){ const c = lerConsent(); if (c && c.externos) mostrarMapa(); }
   zerarInatividade();
   montarTabBar();
   animarTela(false);
@@ -3415,7 +3414,7 @@ V.privacidade = () => { const ig = cfgv('nomeIgreja', 'nome da igreja'); return 
 <tr><td>Google Fonts (fonts.googleapis.com e fonts.gstatic.com)</td><td>Fontes de letra do site. Não grava cookie, mas recebe o seu endereço IP</td><td>Terceiros, só com a sua permissão</td></tr>
 <tr><td>Sessão de login (sb-…-auth-token)</td><td>Manter você conectado na área restrita, com segurança</td><td>Necessário</td></tr>
 <tr><td>jsDelivr (cdn.jsdelivr.net)</td><td>Entrega a biblioteca que conecta o site ao banco de dados. Recebe o seu endereço IP</td><td>Necessário</td></tr>
-<tr><td>Google Maps (www.google.com)</td><td>Mapa com a localização da igreja. Recebe o seu endereço IP e pode gravar cookies do Google</td><td>Terceiros, só se você aceitar ou clicar em "Mostrar mapa"</td></tr>
+<tr><td>Google Maps (www.google.com)</td><td>Mapa com a localização da igreja. Recebe o seu endereço IP e pode gravar cookies do Google</td><td>Terceiros, carregado ao abrir a seção "Onde estamos" da página inicial</td></tr>
 <tr><td>cdnjs, da Cloudflare (cdnjs.cloudflare.com)</td><td>Biblioteca de animações (GSAP). Recebe o seu endereço IP</td><td>Terceiros, só com a sua permissão</td></tr>
 </tbody></table></div>
 <p>Mude a sua escolha a qualquer momento em <a href="#" onclick="event.preventDefault();prefCookies()">Preferências de cookies</a>.</p>
