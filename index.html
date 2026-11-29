@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; manifest-src 'self' data: blob:; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.supabase.co; media-src 'self' data: blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; manifest-src 'self' data: blob:; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src https://www.google.com">
 <meta name="referrer" content="no-referrer">
 <title>Anunciar Church</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1110,6 +1110,22 @@ body.restrito .menu > a svg{color:#fff;opacity:.85}
 /* páginas curtas: o rodapé fica no fim da tela, sem faixa vazia embaixo */
 .lp{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
 .lp > .lp-corpo{flex:1 0 auto}
+
+/* ---------- Onde estamos ---------- */
+.lp-local{padding:70px 0;background:var(--paper)}
+.lp-local .lp-in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center}
+.lp-local h2{font-family:var(--f-display);font-weight:500;font-size:2.3rem;margin:6px 0 14px;line-height:1.1}
+.loc-end{display:flex;gap:10px;align-items:flex-start;font-size:1rem;color:#3d433f;max-width:30rem;margin:0 0 22px}
+.loc-end svg{width:22px;height:22px;flex:none;color:#b8955a;margin-top:2px}
+.lp-local .btn{text-decoration:none}
+.lp-local .lp-btns{display:flex;gap:10px;flex-wrap:wrap}
+.loc-mapa{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#1b2723;color:#e9e4da}
+.loc-mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.loc-aviso{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;padding:24px;text-align:center}
+.loc-aviso svg{width:40px;height:40px;color:#b8955a}
+.loc-aviso p{margin:0;font-size:.85rem;opacity:.8;max-width:24rem}
+.lp-end{background:none;border:0;cursor:pointer;font:inherit;text-align:left}
+@media (max-width:900px){.lp-local .lp-in{grid-template-columns:1fr;gap:26px}.lp-local{padding:48px 0}.lp-local .lp-btns{flex-wrap:wrap}}
 </style></head><body>
 
 <div class="shell" id="shell">
@@ -1143,8 +1159,8 @@ window.IGREJA_CONFIG = {
   // Dados da igreja para a Política de Privacidade e os Termos (LGPD).
   // O que ficar vazio aparece destacado como "[preencher]" nas páginas públicas.
   cnpj: '',
-  endereco: '',            // endereço completo da sede
-  cidade: '',              // cidade do foro, ex.: 'Ribeirão das Neves/MG'
+  endereco: 'R. Indonésia, 200 - Conj. Henrique Sapori, Ribeirão das Neves - MG, 33823-110',            // endereço completo da sede
+  cidade: 'Ribeirão das Neves/MG',              // cidade do foro, ex.: 'Ribeirão das Neves/MG'
   emailPrivacidade: '',    // e-mail para pedidos sobre dados pessoais
   encarregado: '',         // nome de quem responde pelos dados (encarregado/DPO)
 
@@ -1820,6 +1836,15 @@ function navPublica(){
   </div></header>`;
 }
 function irSecao(id){ if (tab !== 'inicio'){ go('inicio'); setTimeout(() => irSecao(id), 60); return; } const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+const mapsQ = () => encodeURIComponent(CFG.endereco || '');
+function mostrarMapa(){ const m = document.getElementById('lp-mapa'); if (!m || !CFG.endereco || m.querySelector('iframe')) return;
+  m.innerHTML = `<iframe title="Mapa com a localização da igreja" src="https://www.google.com/maps?q=${mapsQ()}&output=embed" loading="lazy" referrerpolicy="no-referrer" allowfullscreen></iframe>`; }
+const localHome = () => !CFG.endereco ? '' : `<section class="lp-local" id="lp-local"><div class="lp-in">
+    <div class="loc-tx"><div class="lp-rot">Venha nos visitar</div><h2>Onde estamos</h2>
+      <p class="loc-end">${SVG(IC.local)}<span>${esc(CFG.endereco)}</span></p>
+      <div class="lp-btns"><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${mapsQ()}" target="_blank" rel="noopener noreferrer">Como chegar (Google Maps)</a><a class="btn ghost" href="https://waze.com/ul?q=${mapsQ()}&navigate=yes" target="_blank" rel="noopener noreferrer">Abrir no Waze</a></div></div>
+    <div class="loc-mapa" id="lp-mapa"><div class="loc-aviso">${SVG(IC.local)}<p>O mapa é carregado do Google, que recebe o seu endereço IP.</p><button class="btn" onclick="mostrarMapa()">Mostrar mapa</button></div></div>
+  </div></section>`;
 function rodapePublico(){
   return `<section class="lp-final"><div class="lp-in">
       <span class="lp-pomba">${ICO('pomba')}</span>
@@ -1827,7 +1852,7 @@ function rodapePublico(){
       <p>Venha a um culto, conheça um ministério ou contribua com a obra da igreja.</p>
       <div class="lp-btns">${linkInsta('btn insta', SVG(IC.insta) + 'Siga no Instagram')}<button class="btn" onclick="go('contribuir')">Contribuir<svg class="lp-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">${ICL.seta}</svg></button></div>
     </div></section>
-    <footer class="lp-rodape"><div class="lp-in"><span>© ${new Date().getFullYear()} ${esc(CFG.nomeIgreja || 'Igreja')}</span>${linkInsta('lp-insta', SVG(IC.insta) + '@' + esc(CFG.instagram))}
+    <footer class="lp-rodape"><div class="lp-in"><span>© ${new Date().getFullYear()} ${esc(CFG.nomeIgreja || 'Igreja')}</span>${linkInsta('lp-insta', SVG(IC.insta) + '@' + esc(CFG.instagram))}${CFG.endereco ? `<button class="lp-insta lp-end" onclick="irSecao('lp-local')">${SVG(IC.local)}${esc(CFG.endereco)}</button>` : ''}
       <nav class="lp-legal" aria-label="Informações legais"><button onclick="go('historia')">Nossa história</button><button onclick="irSecao('lp-transparencia')">Arrecadação e gastos</button><button onclick="go('privacidade')">Política de Privacidade</button><button onclick="go('termos')">Termos de Uso</button><button onclick="go('meus-dados')">Seus direitos (LGPD)</button><button onclick="prefCookies()">Preferências de cookies</button></nav></div></footer>`;
 }
 
@@ -1895,6 +1920,7 @@ V.inicio = () => {
     </div></section>
 
     ${transpHome()}
+    ${localHome()}
     ${rodapePublico()}
   </div>`;
 };
@@ -3236,7 +3262,7 @@ function render(){
   $('#shell').classList.toggle('restrito', !!EU);
 
   const item = (rota, nome, ic, n, cls='') => `<button class="${cls}" title="${esc(nome)}" ${rota===tab ? 'aria-current="page"' : ''} onclick="go('${rota}')">${ic ? SVG(IC[ic]) : ''}<span>${nome}</span>${n ? `<span class="count">${n}</span>` : ''}</button>`;
-  const igreja = `<div class="grp-t">${EU ? 'Site da igreja' : 'Igreja'}</div>${item('inicio','Início','inicio')}${item('historia','Nossa história','livro')}<button onclick="document.body.classList.remove('menu-aberto');irSecao('lp-transparencia')">${SVG(IC.tesouraria)}<span>Arrecadação e gastos</span></button>${item('contribuir','Contribuir','contribuir')}${linkInsta('', SVG(IC.insta) + '<span>Instagram</span>')}`;
+  const igreja = `<div class="grp-t">${EU ? 'Site da igreja' : 'Igreja'}</div>${item('inicio','Início','inicio')}${item('historia','Nossa história','livro')}<button onclick="document.body.classList.remove('menu-aberto');irSecao('lp-transparencia')">${SVG(IC.tesouraria)}<span>Arrecadação e gastos</span></button>${item('contribuir','Contribuir','contribuir')}${CFG.endereco ? `<button onclick="document.body.classList.remove('menu-aberto');irSecao('lp-local')">${SVG(IC.local)}<span>Localização</span></button>` : ''}${linkInsta('', SVG(IC.insta) + '<span>Instagram</span>')}`;
   let menu = '';
   if (EU){
     /* só aparece o que esta pessoa pode acessar (as regras do banco garantem o mesmo) */
@@ -3272,6 +3298,7 @@ function render(){
   if (tab === 'setores-hierarquia') centralizarOrg();
   if (['tesouraria-fluxo','painel','transparencia','tesouraria-transparencia','inicio'].includes(tab)) ligarTooltip();
   if (['transparencia','tesouraria-transparencia','inicio'].includes(tab)) carregarTransp();
+  if (tab === 'inicio'){ const c = lerConsent(); if (c && c.externos) mostrarMapa(); }
   zerarInatividade();
   montarTabBar();
   animarTela(false);
@@ -3388,6 +3415,7 @@ V.privacidade = () => { const ig = cfgv('nomeIgreja', 'nome da igreja'); return 
 <tr><td>Google Fonts (fonts.googleapis.com e fonts.gstatic.com)</td><td>Fontes de letra do site. Não grava cookie, mas recebe o seu endereço IP</td><td>Terceiros, só com a sua permissão</td></tr>
 <tr><td>Sessão de login (sb-…-auth-token)</td><td>Manter você conectado na área restrita, com segurança</td><td>Necessário</td></tr>
 <tr><td>jsDelivr (cdn.jsdelivr.net)</td><td>Entrega a biblioteca que conecta o site ao banco de dados. Recebe o seu endereço IP</td><td>Necessário</td></tr>
+<tr><td>Google Maps (www.google.com)</td><td>Mapa com a localização da igreja. Recebe o seu endereço IP e pode gravar cookies do Google</td><td>Terceiros, só se você aceitar ou clicar em "Mostrar mapa"</td></tr>
 <tr><td>cdnjs, da Cloudflare (cdnjs.cloudflare.com)</td><td>Biblioteca de animações (GSAP). Recebe o seu endereço IP</td><td>Terceiros, só com a sua permissão</td></tr>
 </tbody></table></div>
 <p>Mude a sua escolha a qualquer momento em <a href="#" onclick="event.preventDefault();prefCookies()">Preferências de cookies</a>.</p>
