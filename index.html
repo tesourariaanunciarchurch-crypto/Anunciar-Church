@@ -1171,6 +1171,11 @@ body.restrito #mono .logo-full{color:#fff}
 body.restrito.menu-mini #mono .logo-full{display:none}
 body.restrito.menu-mini #mono .so-icone{display:inline-flex}
 .logo:has(#mono .logo-full) > b{display:none}
+
+/* hierarquia na página Nossa história */
+.hier-pub{margin-top:14px;max-width:100%}
+.hier-pub .o-no{cursor:default}
+body.publico .lp-corpo h2{font-family:var(--f-display);font-weight:500}
 </style></head><body>
 
 <div class="shell" id="shell">
@@ -2635,7 +2640,9 @@ V['setores-hierarquia'] = () => {
   raiz.forEach(marca);
   h += D.cargos.filter(c => !alc.has(c.id) && !seen.has(c.id)).map(noTopo).join('');
   const niveis = Array.from({ length: maxN }, (_, i) => i + 1);
-  return `${cab('setores','hierarquia','<button class="btn" onclick="formCargoDef()">+ Novo cargo</button>')}
+  const hp = conteudoDe('hierarquia'), pubBtn = EU && EU.geral ? `<button class="btn ghost" onclick="formPublicarHier()">${hp.mostrar ? 'Atualizar no site' : 'Mostrar no site'}</button>${hp.mostrar ? '<button class="btn ghost" onclick="tirarHier()">Tirar do site</button>' : ''}` : '';
+  return `${cab('setores','hierarquia', pubBtn + '<button class="btn" onclick="formCargoDef()">+ Novo cargo</button>')}
+    ${hp.mostrar ? `<div class="banner">A hierarquia está publicada na página Nossa história${hp.em ? ' (versão de ' + br(hp.em) + ')' : ''}. Depois de mudar cargos ou pessoas, toque em "Atualizar no site".</div>` : ''}
     <div class="org-barra">
       <div class="filters"><button aria-pressed="${!orgFotos}" onclick="orgFotos=false;render()">Só cargos</button><button aria-pressed="${orgFotos}" onclick="orgFotos=true;render()">Mostrar pessoas e fotos</button></div>
       <label class="pick" for="orgNivel">Níveis <select id="orgNivel" onchange="orgNivel=+this.value;render()"><option value="0" ${!orgNivel ? 'selected' : ''}>Todos</option>${niveis.slice(1).map(n => `<option value="${n}" ${orgNivel === n ? 'selected' : ''}>Até o nível ${n}</option>`).join('')}</select></label>
@@ -3854,6 +3861,36 @@ const transpHome = () => `<section class="lp-transp" id="lp-transparencia"><div 
     ${tem('tesouraria') ? `<p><button class="lnk" onclick="go('tesouraria-transparencia')">Gerenciar o que aparece aqui →</button></p>` : ''}
   </div></section>`;
 const paragrafos = t => String(t || '').split(/\n\s*\n/).map(x => x.trim()).filter(Boolean).map(x => `<p>${esc(x).replace(/\n/g, '<br>')}</p>`).join('');
+
+/* ---------- Hierarquia publicada no site (página Nossa história) ---------- */
+function snapHierarquia(fotos){
+  const o = cargosOrd().filter(x => x.c.nome !== 'Membro'), ids = new Set(o.map(x => String(x.c.id)));
+  return o.map(({ c }) => ({ id:String(c.id), nome:c.nome, pai: c.superior_id != null && ids.has(String(c.superior_id)) && String(c.superior_id) !== String(c.id) ? String(c.superior_id) : '',
+    pessoas: pessoasDoCargo(c.nome).map(m => ({ n:m.nome, f: fotos && m.foto ? m.foto : '' })) }));
+}
+function formPublicarHier(){
+  const h = conteudoDe('hierarquia');
+  folha({ titulo:'Mostrar a hierarquia no site', ok:'Publicar no site',
+    campos:[ { id:'nomes', type:'check', req:false, value: h.nomes !== false, label:'<b>Mostrar o nome das pessoas</b><br><small>Sem isso, aparecem só os cargos.</small>' },
+             { id:'fotos', type:'check', req:false, value: !!h.fotos, label:'<b>Mostrar as fotos</b><br><small>Usa a foto do cadastro de membros.</small>' } ],
+    topo:'<p class="note">O site é público. Antes de mostrar nomes e fotos, confirme que as pessoas concordam (LGPD). A publicação é uma foto do momento: depois de mudar cargos ou pessoas, publique de novo.</p>',
+    salvar: async v => { await salvarConteudo('hierarquia', { mostrar:true, nomes:!!v.nomes, fotos:!!v.fotos && !!v.nomes, em:hojeISO(), nos:snapHierarquia(!!v.fotos && !!v.nomes).map(x => v.nomes ? x : { ...x, pessoas:x.pessoas.map(() => ({ n:'', f:'' })) }) }); await atualizar(); toast('Hierarquia publicada no site'); } });
+}
+const tirarHier = () => tenta(async () => { const h = conteudoDe('hierarquia'); await salvarConteudo('hierarquia', { ...h, mostrar:false }); }, 'Hierarquia retirada do site');
+function hierarquiaPublica(){
+  const h = conteudoDe('hierarquia'); if (!h.mostrar || !(h.nos || []).length) return '';
+  const kids = {}, raiz = [], CORES = ['#3f6593', '#5b86b6', '#1b3554', '#80aad3'];
+  h.nos.forEach(x => (x.pai ? (kids[x.pai] = kids[x.pai] || []) : raiz).push(x));
+  const av = (p, c) => p && p.f ? `<span class="o-av"><img src="${esc(p.f)}" alt=""></span>` : `<span class="o-av">${esc(ini(p && p.n ? p.n : c))}</span>`;
+  let ramo = 0;
+  const no = (x, d, cor) => { const ps = x.pessoas.filter(p => p.n), um = ps.length === 1 ? ps[0] : null;
+    const txt = um ? `<b>${esc(um.n)}</b><span class="o-cargo">${esc(x.nome)}</span>` : `<b>${esc(x.nome)}</b>`;
+    const gente = ps.length > 1 ? `<div class="o-gente">${ps.map(p => `<div class="o-p" title="${esc(p.n)}">${av(p)}<span>${esc(primeiro(p.n))}</span></div>`).join('')}</div>` : '';
+    const f = kids[x.id] || [];
+    return `<li${cor ? ` style="--cor:${cor};--ln:${cor}"` : ''}><div class="o-no">${av(um, x.nome)}${txt}${gente}</div>${f.length ? `<ul>${f.map(y => no(y, d + 1, d === 0 ? CORES[ramo++ % CORES.length] : cor)).join('')}</ul>` : ''}</li>`; };
+  return `<h2>Nossa liderança</h2><p class="note">Como a igreja está organizada: o conselho, a presidência e os cargos que servem em cada área.</p>
+    <div class="scroll-org hier-pub"><div class="tree"><ul>${raiz.map(x => no(x, 0, '')).join('')}</ul></div></div>`;
+}
 V.historia = () => { const h = conteudoDe('historia'), marcos = (h.marcos || []).slice().sort((a, b) => String(a.ano).localeCompare(String(b.ano)));
   const vazio1 = !h.texto && !marcos.length;
   return `<div class="lp">
@@ -3863,7 +3900,7 @@ V.historia = () => { const h = conteudoDe('historia'), marcos = (h.marcos || [])
     ${vazio1 ? '<p>Em breve vamos contar aqui a história da nossa igreja.</p>' : paragrafos(h.texto)}
     ${marcos.length ? `<h2>Linha do tempo</h2><ol class="linha">${marcos.map(x => `<li><span class="ano">${esc(x.ano)}</span><b>${esc(x.titulo)}</b>${x.texto ? `<p>${esc(x.texto)}</p>` : ''}</li>`).join('')}</ol>` : ''}
     ${tem('secretaria') ? `<p><button class="lnk" onclick="go('secretaria-historia')">Editar a história →</button></p>` : ''}
-  </article></div></section>
+  </article>${hierarquiaPublica()}</div></section>
   ${rodapePublico()}
 </div>`; };
 V['secretaria-historia'] = () => { const h = conteudoDe('historia'), marcos = (h.marcos || []).map((x, i) => ({ ...x, i })).sort((a, b) => String(a.ano).localeCompare(String(b.ano)));
